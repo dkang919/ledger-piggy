@@ -23,8 +23,8 @@ open that file in a browser after downloading the code, or visit the project's G
   unusual charges, investments (time- and money-weighted returns, currency exposure, dividends, withholding tax,
   realized gains), net worth by day, company benefits, a rent scenario and "how many months of cash".
 - **Korean and English.**
-- **Optional**: ask questions in plain language to a local AI model ([LOCAL_AI.md](docs/LOCAL_AI.md)), a Slack
-  login code, a monthly reminder to download statements.
+- **Optional**: the **Ask Piggy** tab, where a local AI model answers questions in plain language
+  ([LOCAL_AI.md](docs/LOCAL_AI.md)); a Slack login code; a monthly reminder to download statements.
 
 | Cash flow | Investing | Phone |
 |---|---|---|

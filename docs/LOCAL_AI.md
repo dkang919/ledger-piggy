@@ -1,7 +1,8 @@
 # Ask Piggy (optional local AI)
 
-**Analysis → Overview → Ask Piggy** answers questions such as "How much did I spend on food last
-month?" or "Compare October with September". It is optional; everything else works without it.
+The **Ask Piggy** tab answers questions such as "How much did I spend on food last month?" or
+"Compare last month with the month before". Example questions are shown until you ask your first one.
+It is optional; everything else works without it.
 
 ## How it works
 
@@ -22,7 +23,7 @@ month?" or "Compare October with September". It is optional; everything else wor
    ollama pull gemma4:e4b
    ```
 
-3. Open Ask Piggy and pick the model in the list (the choice is saved in Settings).
+3. Open the **Ask Piggy** tab and pick the model in the list (the choice is saved in Settings).
 
 Smaller models answer faster and are enough for these lookups; a larger one writes better sentences.
 The first answer after starting takes longer while the model loads.

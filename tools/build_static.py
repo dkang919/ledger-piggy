@@ -23,10 +23,12 @@ STUB = r'''<script>
   var tx = {};
   D.ledger.txs.forEach(function (x) { tx[x.i] = x; });
   var ko = function () { return D.boot.settings.language !== 'en'; };
-  function lastMonthFood() {  // the latest month with bank data
-    var key = String(D.asOf || '').slice(0, 7), s = 0;
+  function lastMonthFood() {  // the month before the latest bank data: the last full month, as the app would read "last month"
+    var a = String(D.asOf || '').slice(0, 7).split('-').map(Number), y = a[0], m = a[1] - 1, s = 0;
+    if (m < 1) { m = 12; y -= 1; }
+    var key = y + '-' + (m < 10 ? '0' : '') + m;
     D.ledger.txs.forEach(function (x) { if (x.t === 'e' && x.d.slice(0, 7) === key && x.c.food) s += x.c.food; });
-    return { month: key, v: Math.round(s) };
+    return { month: key, end: key + '-' + new Date(y, m, 0).getDate(), v: Math.round(s) };
   }
   var jobs = {};
   var api = {
@@ -54,7 +56,7 @@ STUB = r'''<script>
       var answer = ko()
         ? '이 웹 데모에는 AI 모델이 없습니다. 실제 앱에서는 내 PC의 로컬 모델(Ollama)이 앱의 조회를 불러 숫자로 답합니다.\n\n예를 들어 "지난달 식비"라면 앱이 계산한 값은: ' + f.month + ' 식생활 $' + f.v.toLocaleString() + '.'
         : 'This web demo has no AI model. In the app, a local model on your PC (Ollama) calls the app\'s lookups and answers with those numbers.\n\nFor "food last month", the app\'s figure would be: ' + f.month + ' Food $' + f.v.toLocaleString() + '.';
-      return { done: true, answer: answer, used: [{ name: 'spending', args: { start: f.month + '-01' } }], secs: 0, model: 'demo' };
+      return { done: true, answer: answer, used: [{ name: 'spending', args: { start: f.month + '-01', end: f.end } }], secs: 0, model: 'demo' };
     }
   };
   function make(ok, bad) {

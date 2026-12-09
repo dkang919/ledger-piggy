@@ -100,9 +100,12 @@
   .acct.due .dot { background: var(--warn-ink); }
 
   nav { position: fixed; left: 0; right: 0; bottom: 0; display: flex; align-items: center; background: #15181A; border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); z-index: 5; }
-  nav button { flex: 1; border: 0; background: none; padding: 16px 0 14px; font: inherit; font-size: 13px; color: #6E777D; }
+  nav button { flex: 1 1 auto; border: 0; background: none; padding: 16px 2px 14px; font: inherit; font-size: 13px; color: #6E777D; white-space: nowrap; }
   nav button.on { color: var(--accent); font-weight: 700; }
   nav .brand { display: none; }
+  /* Six tabs on one line of a phone: each takes its label's width plus an equal share of what is left. */
+  @media (max-width: 420px) { nav button { font-size: 12px; } }
+  @media (max-width: 350px) { nav button { font-size: 11px; } }
   .badge { display: none; min-width: 18px; margin-left: 4px; padding: 1px 6px; border-radius: 9px; background: var(--out); color: #1B0D0D; font-size: 11px; font-weight: 700; }
 
   .stats { display: flex; gap: 8px; margin: 6px 0 12px; }
@@ -212,6 +215,11 @@
     <div id="dash-body"></div>
   </section>
 
+  <section id="tab-ask">
+    <h1 data-i18n="ask_title"></h1>
+    <div id="ask-body" class="narrow"></div>
+  </section>
+
   <section id="tab-bank">
     <h1 data-i18n="bank_title"></h1>
     <div class="narrow">
@@ -241,6 +249,7 @@
   <div class="brand">Ledger</div>
   <button data-tab="home" data-i18n="home"></button>
   <button data-tab="dash" data-i18n="dash"></button>
+  <button data-tab="ask" data-i18n="ask_short"></button>
   <button data-tab="bank"><span data-i18n="bank_short"></span><span id="queue-badge" class="badge"></span></button>
   <button data-tab="tx" data-i18n="tx"></button>
   <button data-tab="recat" data-i18n="rc2_short"></button>
@@ -330,7 +339,7 @@
       tr_inc_chg: '수입 1년 변화', tr_out_chg: '생활비 1년 변화', tr_rate: '저축률', tr_tip: '{m} · 저축률 {r}',
       tr_need: '13개월 이상 쌓이면 보입니다.', tr_hint: '점마다 그 달까지 12개월의 월평균이라 계절과 일회성 지출이 고르게 됩니다. {a} → {b}. 생활비가 수입보다 빨리 늘면 생활비 인플레이션입니다.',
       rv_title: '확인할 가게 {n}곳 ({l}줄)', rv_hint: '가게마다 카테고리를 한 번만 고르면 그 가게의 줄을 모두 가져오고, 다음 명세서부터는 자동으로 들어갑니다. 고르지 않은 가게는 그대로 남습니다.', rv_choose: '카테고리 고르기', rv_go: '고른 가게 가져오기', rv_none: '고른 가게가 없습니다.', rv_each: '한 줄씩 보기 ({n})',
-      rc2_title: '분류', rc2_short: '분류', rc2_keep: '그대로', rc2_ignore: '지출에서 빼기 (내 돈 이동)', rc2_search: '가게 이름 찾기',
+      rc2_title: '분류', rc2_short: '분류', ask_short: '꿀꿀이', ask_title: '꿀꿀이에게 묻기', rc2_keep: '그대로', rc2_ignore: '지출에서 빼기 (내 돈 이동)', rc2_search: '가게 이름 찾기',
       rc2_rule: '가게 규칙', rc2_manual: '직접 정한 거래 {n}', rc2_forget: '규칙 지우기', rc2_other: '기타만', rc2_all: '전체', rc2_mine: '직접 정한 것',
       rc2_hint: '가게 {n}곳 · 가게 규칙 {r}개. 카테고리를 고르고 적용하면 그 가게의 거래가 모두 바뀌고, 앞으로 오는 같은 가게 줄도 그렇게 들어갑니다. 직접 정한 거래는 자동 분류가 다시 바꾸지 않습니다.',
       rc2_empty: '해당하는 가게가 없습니다.', rc2_apply: '고른 것 적용', rc2_done: '{n}건을 바꿨습니다.', rc2_log: '바꾼 기록',
@@ -494,7 +503,7 @@
       tr_inc_chg: 'Income, 1 yr', tr_out_chg: 'Spending, 1 yr', tr_rate: 'Savings rate', tr_tip: '{m} · savings rate {r}',
       tr_need: 'Shows after 13 months of data.', tr_hint: 'Each point is the monthly average of the 12 months up to it, so seasons and one-offs even out. {a} → {b}. Spending growing faster than income is lifestyle creep.',
       rv_title: '{n} places to review ({l} lines)', rv_hint: 'Pick a category once per place to import all its lines; later statements fill it in automatically. Places you skip stay here.', rv_choose: 'Pick a category', rv_go: 'Import picked places', rv_none: 'No place picked.', rv_each: 'Show line by line ({n})',
-      rc2_title: 'Categorize', rc2_short: 'Categorize', rc2_keep: 'Keep', rc2_ignore: 'Not spending (own money move)', rc2_search: 'Find a place',
+      rc2_title: 'Categorize', rc2_short: 'Categorize', ask_short: 'Ask Piggy', ask_title: 'Ask Piggy', rc2_keep: 'Keep', rc2_ignore: 'Not spending (own money move)', rc2_search: 'Find a place',
       rc2_rule: 'Place rule', rc2_manual: '{n} set by you', rc2_forget: 'Remove rule', rc2_other: 'Other only', rc2_all: 'All', rc2_mine: 'Set by you',
       rc2_hint: '{n} places · {r} place rules. Pick a category and apply: every entry at that place changes, and future lines from it come in the same way. Entries you set are never changed by automatic classification.',
       rc2_empty: 'No places match.', rc2_apply: 'Apply picks', rc2_done: 'Changed {n} entries.', rc2_log: 'Change history',
@@ -679,6 +688,7 @@
     if (currentTab === 'bank') loadBank();
     if (currentTab === 'tx') renderTx();
     if (currentTab === 'recat') renderRecat();
+    if (currentTab === 'ask') renderAsk();
     if (currentTab === 'detail') renderDetail();
   }
 
@@ -1216,7 +1226,7 @@
     if (!views.some(v => v[0] === dashView)) dashView = 'overview';
     const grid = (...cards) => el('div', { class: 'grid' }, ...cards);
     const pages = {
-      overview: () => [quoteCard(), grid(hasW && pf && overviewCard('s12'), mainChartCard('s8'), keyStatsCard('s4'), watchlistCard('s7'), anomaliesCard('s5'), labAskCard('s12'))],
+      overview: () => [quoteCard(), grid(hasW && pf && overviewCard('s12'), mainChartCard('s8'), keyStatsCard('s4'), watchlistCard('s7'), anomaliesCard('s5'))],
       flow: () => [grid(forecastCard('s4'), hasW && cashflowCard('s8'), moversCard('s5'), recurringCard('s7'), heatmapCard('s8'), weekdayCard('s4'),
         treemapCard('s6'), flowCard('s6'), yoyCard('s5'), seasonCard('s7'), trendCard('s12'), monthTableCard('s12')), el('h3', { text: t('ms_title') }), monthSection()],
       invest: () => [grid(investCard('s7'), pf ? exposureCard('s5') : investMonthsCard('s5'), pf && holdingsCard('s12'), pf && benchCard('s12'),
@@ -2549,16 +2559,22 @@
     : { spending: '지출', income: '수입', transactions: '거래 찾기', compare_spending: '기간 비교', investments: '투자 계좌', net_worth: '순자산', cash_balances: '잔액' });
   // 모델이 쓴 마크다운 기호(**굵게**, * 목록)를 글자 그대로 보이지 않게 평범한 글로
   const labPlain = s => String(s || '').replace(/\*\*(.+?)\*\*/g, '$1').replace(/^(\s*)[*-]\s+/gm, '$1• ').replace(/\n{3,}/g, '\n\n');
+  // Example questions shown until the first one is asked; each maps to one of the app's lookups.
+  const LAB_EXAMPLES = () => (lang === 'en'
+    ? ['How much did I spend on food last month?', 'Compare last month with the month before', 'What is my net worth now?',
+       'How much is in each investment account?', 'Show my purchases over $100 last month', 'How much income came in this year?']
+    : ['지난달 식비 얼마 썼어?', '지난달이랑 그 전달 지출 비교해 줘', '지금 내 순자산은 얼마야?',
+       '투자 계좌별로 얼마 있어?', '지난달 100달러 넘게 쓴 거 보여 줘', '올해 수입은 얼마야?']);
   function labAskDraw() {
     if (!labAskBox) return;
     const st = labChat.status, kids = [];
     if (!st) kids.push(el('div', { class: 'mute', text: t('loading') }));
-    else if (!st.running) kids.push(el('div', { class: 'out', text: kt('Ollama가 꺼져 있습니다. Ollama를 켠 뒤 다시 여세요.', 'Ollama is not running. Start it, then reopen this view.') }));
+    else if (!st.running) kids.push(el('div', { class: 'out', text: kt('Ollama가 꺼져 있습니다. Ollama를 켠 뒤 이 탭을 다시 여세요.', 'Ollama is not running. Start it, then open this tab again.') }));
     else if (!st.models.length) kids.push(el('div', { class: 'out', text: kt('이 PC에 받아 둔 로컬 모델이 없습니다 (클라우드 모델은 쓰지 않습니다).', 'No local model on this PC (cloud models are not used).') }));
     else {
-      const sel = el('select', { onchange: e => { st.model = e.target.value; saveSetting('llm_model', e.target.value); } },
+      const sel = el('select', { style: 'width:auto;max-width:100%', onchange: e => { st.model = e.target.value; saveSetting('llm_model', e.target.value); } },
         st.models.map(m => el('option', { value: m.name, selected: m.name === st.model, text: m.name + ' · ' + m.gb + 'GB' })));
-      kids.push(el('div', { class: 'line', style: 'align-items:center' }, el('span', { class: 'grow mute small', text: kt('모델 (이 PC 안에서만 돎)', 'Model (runs only on this PC)') }), sel));
+      kids.push(el('div', { class: 'line', style: 'align-items:center;flex-wrap:wrap;row-gap:6px' }, el('span', { class: 'grow mute small', style: 'white-space:normal;min-width:130px', text: kt('모델 (이 PC 안에서만 돎)', 'Model (runs only on this PC)') }), sel));
       labChat.log.forEach(m => kids.push(m.role === 'user'
         ? el('div', { style: 'margin:12px 0 4px;font-weight:600', text: '🙋 ' + m.content })
         : el('div', { style: 'padding:10px 12px;border-radius:10px;background:var(--soft, rgba(127,127,127,.08))' },
@@ -2580,19 +2596,28 @@
           e => labChat.log.push({ role: 'assistant', content: kt('오류: ', 'Error: ') + e.message, error: true }))
           .then(() => { labChat.busy = false; labAskDraw(); });
       };
+      if (!labChat.log.length && !labChat.busy)
+        kids.push(el('div', { class: 'mute small', style: 'margin-top:14px', text: kt('이렇게 물어보세요', 'Try asking') }),
+          el('div', { class: 'chips', style: 'margin:6px 0 0' }, LAB_EXAMPLES().map(q => el('button', { class: 'chip', onclick: () => { input.value = q; go(); }, text: q }))));
       kids.push(el('div', { class: 'line', style: 'gap:8px;margin-top:12px' }, input,
         el('button', { class: 'btn', style: 'width:auto;margin:0;padding:8px 16px', disabled: labChat.busy, onclick: go, text: kt('묻기', 'Ask') }),
         labChat.log.length ? el('button', { class: 'btn', style: 'width:auto;margin:0;padding:8px 12px', disabled: labChat.busy, onclick: () => { labChat.log = []; labAskDraw(); }, text: kt('지우기', 'Clear') }) : null));
-      setTimeout(() => !labChat.busy && input.focus({ preventScroll: true }), 0);
+      if (!labChat.busy && currentTab === 'ask') setTimeout(() => {  // desktop: ready to type; phone: show the latest answer without opening the keyboard
+        if (matchMedia('(min-width: 1000px)').matches) input.focus();
+        else if (labChat.log.length) input.scrollIntoView({ block: 'center' });
+      }, 0);
     }
     labAskBox.replaceChildren(...kids);
   }
-  function labAskCard(cls) {
+  // Its own tab: as a card at the bottom of Analysis, hardly anyone found it.
+  function renderAsk() {
     labAskBox = el('div', {});
     labAskDraw();
     callQuiet('llmStatus').then(s => { labChat.status = s || { running: false, models: [] }; labAskDraw(); }, () => { labChat.status = { running: false, models: [] }; labAskDraw(); });
-    return card(cls, kt('꿀꿀이에게 묻기 (로컬 AI)', 'Ask Piggy (local AI)'), labAskBox,
-      labNote(kt('이 PC의 Ollama에 받아 둔 모델만 씁니다 (-cloud 모델은 막음). 모델은 질문을 읽고 앱의 조회(지출·수입·거래·비교·투자·순자산·잔액)를 불러 그 숫자로 답합니다. 질문과 답은 저장하지 않고, 창을 닫으면 사라집니다. 투자·세무 조언은 하지 않습니다.', 'Uses only models stored in Ollama on this PC (cloud models are blocked). The model reads your question, calls the app\'s lookups (spending, income, transactions, comparison, investments, net worth, balances) and answers with those numbers. Questions and answers are not saved and disappear when the window closes. No investment or tax advice.')));
+    $('ask-body').replaceChildren(card('', null,
+      el('div', { class: 'mute', style: 'margin-bottom:12px', text: kt('내 기록에 대해 말로 물어보세요. 이 PC 안의 모델이 앱에서 숫자를 찾아 설명합니다.', 'Ask about your own records in plain words. A model on this PC looks the numbers up in the app and explains them.') }),
+      labAskBox,
+      labNote(kt('이 PC의 Ollama에 받아 둔 모델만 씁니다 (-cloud 모델은 막음). 모델은 질문을 읽고 앱의 조회(지출·수입·거래·비교·투자·순자산·잔액)를 불러 그 숫자로 답합니다. 질문과 답은 저장하지 않고, 창을 닫으면 사라집니다. 투자·세무 조언은 하지 않습니다.', 'Uses only models stored in Ollama on this PC (cloud models are blocked). The model reads your question, calls the app\'s lookups (spending, income, transactions, comparison, investments, net worth, balances) and answers with those numbers. Questions and answers are not saved and disappear when the window closes. No investment or tax advice.'))));
   }
 
   // 11. 자료를 더 넣으면 열리는 것

@@ -1,14 +1,15 @@
 # Import formats
 
-Ledger Piggy reads three kinds of files:
+Ledger Piggy reads files in three categories:
 
-| Kind | What it is | Standard format |
-|---|---|---|
-| Bank and card | chequing, savings and credit card transactions | [bank CSV](#bank-and-card-csv) |
-| Investments | brokerage activity (deposits, trades, dividends…) and holdings | [investment CSV](#investment-csv) |
-| Company plans | pension / employee savings plan statements | [company plan CSV](#company-plan-csv) |
+| Category | What it covers | Standard format | Importer `KIND` |
+|---|---|---|---|
+| **Bank** | chequing, savings and credit card transactions | [bank CSV](#bank-csv) | `bank` |
+| **Brokerage** | investment accounts: activity (deposits, trades, dividends…) and holdings | [brokerage CSV](#brokerage-csv) | `brokerage` |
+| **Company benefits** | pension and employee savings plans through your employer | [company benefits CSV](#company-benefits-csv) | `benefits` |
 
-Put files anywhere under `statements/` (subfolders are fine) or upload them in the **Statements** tab.
+Put files anywhere under `statements/` or upload them in the **Statements** tab. Subfolders are fine,
+for example one per category: `statements/bank/`, `statements/brokerage/`, `statements/benefits/`.
 They are read the next time the app opens. Each file is read once (it is recognised by its content), so
 it is safe to leave old files where they are and to download overlapping ranges.
 
@@ -29,7 +30,9 @@ Made-up examples of every format are in [`samples/`](../samples).
 - Lines starting with `#` are comments.
 - Money is in Canadian dollars unless a `currency` column says otherwise (see each format).
 
-## Bank and card CSV
+## Bank CSV
+
+Chequing, savings and credit card accounts.
 
 | Column | Required | Meaning |
 |---|---|---|
@@ -93,9 +96,9 @@ first; that is fine, the order is fixed when the file is read.
   periods share only a boundary day are not compared, so the same bus fare on the first day of next
   month's statement is kept.
 
-## Investment CSV
+## Brokerage CSV
 
-Two kinds of file, told apart by their columns. You can keep several accounts in one file.
+Investment accounts (TFSA, RRSP, FHSA, non-registered…). Two kinds of file, told apart by their columns. You can keep several accounts in one file.
 
 ### Activity: what happened
 
@@ -145,15 +148,16 @@ Holdings are checkpoints. Without them the app rebuilds your positions from the 
 is fine if the activity goes back to the account's first day. With them, values and book cost come
 from your broker, and two holdings files on different days show what investing earned in between.
 
-Examples: [`samples/invest-activity.csv`](../samples/invest-activity.csv), [`samples/invest-holdings.csv`](../samples/invest-holdings.csv).
+Examples: [`samples/brokerage-activity.csv`](../samples/brokerage-activity.csv), [`samples/brokerage-holdings.csv`](../samples/brokerage-holdings.csv).
 
 Prices: the app downloads daily closes for the symbols you hold and USD/CAD from the Bank of Canada,
 once an hour at most (see [PRIVACY.md](PRIVACY.md)). Symbols it cannot find (bank mutual funds, for
 example) use the last trade or holdings price.
 
-## Company plan CSV
+## Company benefits CSV
 
-For a pension or employee savings plan whose statements show a value and what went in during a period.
+Pension and employee savings plans through your employer (group RRSP, DPSP, defined contribution
+pension…): statements that show a value and what went in during a period.
 
 | Column | Required | Meaning |
 |---|---|---|
@@ -167,7 +171,7 @@ For a pension or employee savings plan whose statements show a value and what we
 **Check:** `opening + my + employer + dividends + gains = closing`, to 2 cents, on every row.
 A period read again (a corrected statement) replaces the earlier one.
 
-Example ([`samples/plan-quarterly.csv`](../samples/plan-quarterly.csv)):
+Example ([`samples/benefits-quarterly.csv`](../samples/benefits-quarterly.csv)):
 
 ```
 start,end,plan,opening_value,my_contributions,employer_contributions,dividends,gains,closing_value

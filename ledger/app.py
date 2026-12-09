@@ -274,10 +274,10 @@ def store(path, md5, imp, parsed, err, sid=None):
                     dt.datetime.now()])
         db.execute('UPDATE statements SET importer = ? WHERE id = ?', [imp.NAME if imp else '', sid])
         return [(sid, None)]
-    if imp.KIND == 'invest':
+    if imp.KIND == 'brokerage':
         ingest_invest(path, parsed, md5)
         return []
-    if imp.KIND == 'plan':
+    if imp.KIND == 'benefits':
         ingest_plan(path, parsed, md5)
         return []
     return [add_statement(p, path, md5, sid if len(parsed) == 1 else None, imp.NAME) for p in sorted(parsed, key=lambda p: p['start'] or '')]
@@ -307,7 +307,7 @@ def nearest_fx(date):
 
 
 def ingest_invest(path, accounts, md5):
-    # Investment files. Activity files downloaded on different days overlap, so identical rows are counted and skipped.
+    # Brokerage files. Activity files downloaded on different days overlap, so identical rows are counted and skipped.
     for a in accounts:
         name = a['account']
         db.execute('INSERT OR REPLACE INTO inv_accounts VALUES (?, ?)', [name, a.get('type') or 'nonreg'])
@@ -339,7 +339,7 @@ def ingest_invest(path, accounts, md5):
 
 
 def ingest_plan(path, periods, md5):
-    # Company plan / pension periods. The same period read again (a newer copy of the statement) replaces the old one.
+    # Company benefits periods (pension, employee savings plans). The same period read again (a newer copy of the statement) replaces the old one.
     for p in periods:
         db.execute('INSERT OR REPLACE INTO plan_periods VALUES (?,?,?,?,?,?,?,?,?,?,?)',
                    [p['start'], p['end'], p['open'], p['mine'], p['employer'], p['div'], p['gain'], p['close'],
@@ -1164,16 +1164,16 @@ def llm_tool(name, a):
         return {'total': r2(sum(x['value'] or 0 for x in accts)), 'accounts': accts,
                 'top_holdings': [{'symbol': h['symbol'], 'account': h['account'], 'value': h['value'], 'unrealized': h.get('unrealized')} for h in hs]}
     if name == 'net_worth':
-        # 화면의 순자산과 같은 재료: 은행 현금 + 투자 계좌 + 회사 플랜(마지막 명세서 끝 값) − 카드 갚을 돈
+        # 화면의 순자산과 같은 재료: 은행 현금 + 투자 계좌 + 회사 복리후생(마지막 명세서 끝 값) − 카드 갚을 돈
         w = {k: v['series'][-1]['v'] for k, v in wealth_data().items() if v.get('series')}
         inv = invest_data()
         invest = r2(sum((x.get('live') or x.get('value') or 0) for x in inv['accounts'])) if inv else 0.0
         sl = plan_data()
         plan = sl['quarters'][-1]['close'] if sl else 0.0
-        parts = {'chequing': w.get('chequing', 0.0), 'investments': invest, 'company_plan': plan, 'card_owed': -w.get('card', 0.0)}
+        parts = {'chequing': w.get('chequing', 0.0), 'investments': invest, 'company_benefits': plan, 'card_owed': -w.get('card', 0.0)}
         avg = rows("SELECT sum(i.amount) / 3 AS v FROM items i JOIN transactions t ON t.id = i.tx_id WHERE t.type = 'expense' AND t.currency = 'CAD' "
                    "AND t.date >= ? AND t.date < ?", [(dt.date.today().replace(day=1) - dt.timedelta(days=85)).replace(day=1).isoformat(), dt.date.today().replace(day=1).isoformat()])[0]['v']
-        return {'asof': dt.date.today().isoformat(), 'net_worth': r2(sum(parts.values())), 'parts': parts, 'company_plan_value_date': sl['quarters'][-1]['end'] if sl else None,
+        return {'asof': dt.date.today().isoformat(), 'net_worth': r2(sum(parts.values())), 'parts': parts, 'company_benefits_value_date': sl['quarters'][-1]['end'] if sl else None,
                 'avg_monthly_spending_last_3_full_months': r2(avg or 0),
                 'rent_new': settings().get('rent_amount'), 'rent_new_from': settings().get('rent_from')}
     if name == 'cash_balances':

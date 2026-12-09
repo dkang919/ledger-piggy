@@ -1,4 +1,4 @@
-# Standard investment account CSV (docs/IMPORT_FORMATS.md#investments). Two kinds of file, told apart by their columns:
+# Standard brokerage CSV (docs/IMPORT_FORMATS.md#brokerage-csv): investment accounts. Two kinds of file, told apart by their columns:
 #
 #   Activity (what happened):  date, account, type, amount   + optional symbol, quantity, price, currency, description,
 #                              account_type, fx_rate
@@ -15,8 +15,8 @@ import re
 
 from . import DATE, num
 
-NAME = 'Standard investment CSV'
-KIND = 'invest'
+NAME = 'Standard brokerage CSV'
+KIND = 'brokerage'
 EXT = ('.csv',)
 PRIORITY = 80  # before the bank CSV: an activity file also has date/account/amount (and often description)
 TYPES = {

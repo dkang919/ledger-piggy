@@ -314,7 +314,7 @@
       bank_done_n: '명세서 {n}개 중 {ok}개를 읽었습니다. 줄 {lines}개, 기존 거래와 짝지음 {m}건.',
       bank_failed_n: '{f}개는 실패하거나 이미 올린 명세서입니다 (아래 목록에서 확인).', bank_unchecked_n: '{u}개는 합계가 달라 줄이 빠졌을 수 있습니다.',
       bank_uploaded: '명세서를 올렸습니다. 뒤에서 읽습니다 (30초~1분). 다른 일을 해도 됩니다.',
-      bank_csv_dup: ' (이미 있는 {d}줄은 건너뜀)', bank_csv_usd: ' CAD가 아닌 {u}줄은 건너뜀.', bank_csv_none: '새 줄이 없습니다. 모두 이미 들어와 있습니다.', bank_csv_other: '투자·회사 플랜 파일을 읽었습니다.',
+      bank_csv_dup: ' (이미 있는 {d}줄은 건너뜀)', bank_csv_usd: ' CAD가 아닌 {u}줄은 건너뜀.', bank_csv_none: '새 줄이 없습니다. 모두 이미 들어와 있습니다.', bank_csv_other: '증권·회사 복리후생 파일을 읽었습니다.',
       bank_done: '{lines}줄을 읽었고 {m}건을 기존 거래와 짝지었습니다.', bank_unchecked: '(명세서 합계와 줄 합계가 달라 일부 줄이 빠졌을 수 있습니다)',
       bank_statements: '올린 명세서', bank_counts: '짝지음 {m} · 확인 필요 {n}',
       bank_import_all: '추천 카테고리로 모두 가져오기', bank_none: '확인할 줄이 없습니다.',
@@ -363,9 +363,9 @@
       wt_hint: '일반적으로 알려진 규칙을 적어 둔 것입니다. 세무 조언이 아니며 실제 적용은 확인이 필요합니다.',
       gl_title: '목표 계산기', gl_target: '목표 금액:', gl_ret: '가정 연 수익률:', gl_save: '월 저축 (지난 12개월 평균)', gl_when: '목표까지', gl_months: '{y}년 {m}개월',
       gl_never: '30년 안에 안 닿음', gl_y: '년', gl_hint: '지금 순자산 + 매달 저축 + 직접 넣은 가정 수익률로 계산한 시나리오입니다. 예측이나 조언이 아닙니다.',
-      pl_title: '회사 플랜 (연금·직원 저축)', pl_kind: '회사 플랜', pl_sub: '플랜 명세서 기준일', pl_value: '가치', pl_mine: '내 납입', pl_emp: '회사 매칭',
-      pl_gain: '손익 + 배당', pl_mine_t: '내가 넣은 돈 (합계)', pl_emp_t: '회사가 넣어 준 돈', pl_gain_t: '손익 + 배당 (합계)', pl_ror: '플랜 개인 수익률', pl_since: '처음부터',
-      pl_hint: '플랜 명세서 {n}개 기준, 마지막 {d}. 내 납입은 월급에서 빠져나가 은행 계좌에 들어오지 않은 돈입니다. 순자산에는 명세서 끝 값을 다음 명세서 끝까지 이어서 씁니다.',
+      pl_title: '회사 복리후생 (연금·직원 저축)', pl_kind: '회사 복리후생', pl_sub: '명세서 기준일', pl_value: '가치', pl_mine: '내 납입', pl_emp: '회사 매칭',
+      pl_gain: '손익 + 배당', pl_mine_t: '내가 넣은 돈 (합계)', pl_emp_t: '회사가 넣어 준 돈', pl_gain_t: '손익 + 배당 (합계)', pl_ror: '개인 수익률', pl_since: '처음부터',
+      pl_hint: '명세서 {n}개 기준, 마지막 {d}. 내 납입은 월급에서 빠져나가 은행 계좌에 들어오지 않은 돈입니다. 순자산에는 명세서 끝 값을 다음 명세서 끝까지 이어서 씁니다.',
       pl_warn: '(이어지지 않는 기간이나 합계가 안 맞는 명세서가 있습니다)',
       w_title: '순자산', w_by_asset: '자산별', w_by_account: '계좌별', w_by_kind: '종류별', w_total: '순자산', w_assets: '자산 합계', w_debt: '빚',
       w_bank: '은행 현금', w_chequing: '은행 계좌', w_broker_cash: '증권 계좌 현금', w_cash: '현금', w_stocks: '주식', w_card: '카드 갚을 돈', w_invest: '투자',
@@ -377,7 +377,7 @@
       rz_hint: '평균 단가법 (CAD, 판 날 환율). 기록(Activity)이 시작되기 전에 산 종목을 다 팔면 원가를 몰라 "원가 모름"입니다. 더 오래된 매매 기록(activity)을 넣으면 채울 수 있습니다.',
       cum_total: '전체 순이익', cum_gain: '투자 수익', cum_rate: '투자 수익률: 장부가 대비 {u}% · 배당 {y}%/년',
       inv_yield: '배당 수익률 (12개월)', inv_b12w: '증권사 12개월 수익률 (평가액 가중)',
-      cum_hint: '선택 기간 첫날부터 그날까지 쌓인 합계. 칩을 눌러 선을 켜고 끕니다. 현금 순이익 = 수입 − 지출. 투자 수익 = 증권 계좌(날마다 평가액 변화 − 넣은 돈) + 회사 플랜(회사 매칭·배당·손익, 명세서 끝 날에). 전체 순이익 = 현금 순이익 + 투자 수익 + 회사 플랜 내 납입(월급에서 먼저 빠진 돈). 투자 납입은 지출이 아닙니다. "전체"는 가장 오래된 투자 기록부터 그립니다.',
+      cum_hint: '선택 기간 첫날부터 그날까지 쌓인 합계. 칩을 눌러 선을 켜고 끕니다. 현금 순이익 = 수입 − 지출. 투자 수익 = 증권 계좌(날마다 평가액 변화 − 넣은 돈) + 회사 복리후생(회사 매칭·배당·손익, 명세서 끝 날에). 전체 순이익 = 현금 순이익 + 투자 수익 + 회사 복리후생 내 납입(월급에서 먼저 빠진 돈). 투자 납입은 지출이 아닙니다. "전체"는 가장 오래된 투자 기록부터 그립니다.',
       cum_net: '현금 순이익', cum_in: '누적 수입', cum_out: '누적 지출', cum_inv: '누적 투자 납입',
       inv_title: '투자 계좌', inv_value: '평가액', inv_unreal: '미실현 손익', inv_in12: '지난 12개월 넣은 돈', inv_income12: '지난 12개월 배당·이자',
       inv_gain: '두 날짜 사이 투자로 번 돈', inv_acct: '계좌', inv_b12: '증권사 12개월 수익률', inv_in12s: '12개월 납입', inv_income12s: '12개월 배당·이자', inv_asof: '기준일',
@@ -478,7 +478,7 @@
       bank_done_n: 'Read {ok} of {n} statements: {lines} lines, {m} linked to existing entries.',
       bank_failed_n: '{f} failed or were already uploaded (see the list below).', bank_unchecked_n: '{u} have totals that do not match; some lines may be missing.',
       bank_uploaded: 'Statement uploaded. It is read in the background (30 s–1 min). You can do other things.',
-      bank_csv_dup: ' ({d} lines already there were skipped)', bank_csv_usd: ' {u} non-CAD lines skipped.', bank_csv_none: 'No new lines. Everything is already in.', bank_csv_other: 'Investment / company plan file read.',
+      bank_csv_dup: ' ({d} lines already there were skipped)', bank_csv_usd: ' {u} non-CAD lines skipped.', bank_csv_none: 'No new lines. Everything is already in.', bank_csv_other: 'Brokerage / company benefits file read.',
       bank_done: 'Read {lines} lines and linked {m} to existing entries.', bank_unchecked: '(statement totals do not match the lines; some lines may be missing)',
       bank_statements: 'Uploaded statements', bank_counts: 'linked {m} · to review {n}',
       bank_import_all: 'Import all with suggested categories', bank_none: 'Nothing to review.',
@@ -527,9 +527,9 @@
       wt_hint: 'Commonly known rules, written down for reference. Not tax advice; check how they apply to you.',
       gl_title: 'Goal calculator', gl_target: 'Target:', gl_ret: 'Assumed yearly return:', gl_save: 'Monthly saving (last 12 months)', gl_when: 'Time to target', gl_months: '{y} yr {m} mo',
       gl_never: 'Not within 30 years', gl_y: 'y', gl_hint: 'A scenario from current net worth, monthly saving and the return you enter. Not a prediction or advice.',
-      pl_title: 'Company plans (pension, employee savings)', pl_kind: 'Company plans', pl_sub: 'plan statement as of', pl_value: 'Value', pl_mine: 'My contributions', pl_emp: 'Employer match',
-      pl_gain: 'Gains + dividends', pl_mine_t: 'I put in (total)', pl_emp_t: 'Employer put in', pl_gain_t: 'Gains + dividends (total)', pl_ror: 'Plan personal return', pl_since: 'since start',
-      pl_hint: 'From {n} plan statements, latest {d}. My contributions come out of pay before it reaches the bank. Net worth carries each statement-end value forward to the next one.',
+      pl_title: 'Company benefits (pension, employee savings)', pl_kind: 'Company benefits', pl_sub: 'statement as of', pl_value: 'Value', pl_mine: 'My contributions', pl_emp: 'Employer match',
+      pl_gain: 'Gains + dividends', pl_mine_t: 'I put in (total)', pl_emp_t: 'Employer put in', pl_gain_t: 'Gains + dividends (total)', pl_ror: 'Personal return', pl_since: 'since start',
+      pl_hint: 'From {n} statements, latest {d}. My contributions come out of pay before it reaches the bank. Net worth carries each statement-end value forward to the next one.',
       pl_warn: '(some periods do not chain or a statement does not add up)',
       w_title: 'Net worth', w_by_asset: 'By asset', w_by_account: 'By account', w_by_kind: 'By type', w_total: 'Net worth', w_assets: 'Total assets', w_debt: 'Debt',
       w_bank: 'Bank cash', w_chequing: 'Bank accounts', w_broker_cash: 'Brokerage cash', w_cash: 'Cash', w_stocks: 'Stocks', w_card: 'Card balance', w_invest: 'Investments',
@@ -541,7 +541,7 @@
       rz_hint: 'Average cost (CAD at the sale date\'s rate). Shares bought before the Activity records start and fully sold show "cost unknown"; adding older activity rows fills them in.',
       cum_total: 'Total net', cum_gain: 'Investment gain', cum_rate: 'Investment return: {u}% on book · dividends {y}%/yr',
       inv_yield: 'Dividend yield (12 mo)', inv_b12w: 'Broker 12-mo return (value-weighted)',
-      cum_hint: 'Totals from the first day of the range. Tap chips to show or hide lines. Cash net = income − spending. Investment gain = brokerage (daily value change − money put in) + company plans (employer match, dividends, gains, at each plan statement end). Total net = cash net + investment gain + your plan contributions (taken from pay first). Money invested is not spending. "All" starts at the oldest investment record.',
+      cum_hint: 'Totals from the first day of the range. Tap chips to show or hide lines. Cash net = income − spending. Investment gain = brokerage (daily value change − money put in) + company benefits (employer match, dividends, gains, at each statement end). Total net = cash net + investment gain + your company benefits contributions (taken from pay first). Money invested is not spending. "All" starts at the oldest investment record.',
       cum_net: 'Cash net', cum_in: 'Cumulative income', cum_out: 'Cumulative spending', cum_inv: 'Cumulative invested',
       inv_title: 'Investment accounts', inv_value: 'Market value', inv_unreal: 'Unrealized gain', inv_in12: 'Put in, last 12 mo', inv_income12: 'Dividends & interest, 12 mo',
       inv_gain: 'Earned between snapshots', inv_acct: 'Account', inv_b12: 'Broker 12-mo return', inv_in12s: 'In, 12 mo', inv_income12s: 'Div & int, 12 mo', inv_asof: 'As of',
@@ -722,7 +722,7 @@
 
   // 거래마다 날짜 번호(e), 이름 열쇠(key), 주 카테고리(main)를 붙이고, 첫 기록부터 오늘까지 날짜별 합계 배열을 만든다.
   // asOf(확정 기준일): 최근 120일 안에 명세서가 들어온 계좌들의 마지막 날 중 가장 이른 날. 그 뒤는 덜 들어온 구간이다.
-  // 날짜 배열의 시작(origin)은 가장 오래된 기록: 은행 거래, 투자 평가(2022~), 회사 플랜 중 가장 이른 날.
+  // 날짜 배열의 시작(origin)은 가장 오래된 기록: 은행 거래, 투자 평가(2022~), 회사 복리후생 중 가장 이른 날.
   //   first는 은행 거래가 시작된 날 그대로 둔다: 지출 통계(평균, 달력, 월별 표)는 은행 기록 전의 빈 기간을 세지 않는다.
   function prep(data) {
     const todayE = EP(today());
@@ -750,10 +750,10 @@
     // 투자 계좌로 넣은 돈(밖에서 들어온 돈 − 뺀 돈)의 날짜별 배열 (로컬판만. 누적 그래프가 쓴다)
     const invIn = new Float64Array(n);
     ((data.invest && data.invest.flows) || []).forEach(f => { const k = EP(f.d) - origin; if (k >= 0 && k < n) invIn[k] += f.a; });
-    // 투자 수익 (증권 계좌: 날마다 평가액 변화 − 넣은 돈). invGainB는 증권 계좌만 (순자산 쪼개기에서 회사 플랜과 따로 보려고)
+    // 투자 수익 (증권 계좌: 날마다 평가액 변화 − 넣은 돈). invGainB는 증권 계좌만 (순자산 쪼개기에서 회사 복리후생과 따로 보려고)
     const invGainB = new Float64Array(n);
     ((data.invest && data.invest.gain) || []).forEach(f => { const k = Math.max(0, EP(f.d) - origin); if (k < n) invGainB[k] += f.a; });
-    // 회사 플랜: 명세서 끝 날에 한 번에 — 내 납입은 투자 납입으로, 회사 매칭·배당·손익은 투자 수익으로.
+    // 회사 복리후생: 명세서 끝 날에 한 번에 — 내 납입은 투자 납입으로, 회사 매칭·배당·손익은 투자 수익으로.
     //   내 납입은 월급에서 먼저 빠져 현금 순이익에 안 보이므로 전체 순이익에 따로 더한다 (planMine).
     const invGain = Float64Array.from(invGainB), planMine = new Float64Array(n);
     ((data.plans && data.plans.quarters) || []).forEach(q => {
@@ -1953,7 +1953,7 @@
       el('div', { class: 'mute small', text: fill('w_asof', { b: W.chequing ? W.chequing.asof : '—', c: W.card ? W.card.asof : '—', p: pf && pf.fetched ? pf.fetched.replace('T', ' ') : '—' }) }));
   }
 
-  // 회사 플랜: 기간마다 가치, 내 납입(월급 공제), 회사 매칭, 배당, 투자 손익
+  // 회사 복리후생: 기간마다 가치, 내 납입(월급 공제), 회사 매칭, 배당, 투자 손익
   function plansCard(cls) {
     const P = ledger.plans, qs = P.quarters, last = qs[qs.length - 1];
     const tot = k => qs.reduce((s, q) => s + q[k], 0);
@@ -2004,7 +2004,7 @@
   const lastV = s => (s && s.length ? s[s.length - 1].v : null);
   const seriesAt = (s, d) => { if (!s || !s.length) return null; let v = null; for (const x of s) { if (x.d > d) break; v = x.v; } return v; };
   const pctTxt = v => (v == null || !isFinite(v) ? '—' : (v >= 0 ? '+' : '−') + Math.abs(Math.round(v * 1000) / 10) + '%');
-  // 회사 플랜: 명세서 끝 값을 다음 명세서 끝까지 이어서 쓴다 (그 사이 값은 모른다)
+  // 회사 복리후생: 명세서 끝 값을 다음 명세서 끝까지 이어서 쓴다 (그 사이 값은 모른다)
   function planAt(d) {
     const P = ledger.plans;
     if (!P) return 0;
@@ -2160,7 +2160,7 @@
       const a = Math.max(monthStart(m) - 1, EP(nw[0].d)), b = Math.min(monthEnd(m), L.todayE);
       const dnw = (seriesAt(nw, DS(b)) || 0) - (seriesAt(nw, DS(a)) || 0);
       const cash = rangeSum(L.inc, a + 1, b) - rangeSum(L.e, a + 1, b), gain = rangeSum(L.invGainB, a + 1, b);
-      const plan = planAt(DS(b)) - planAt(DS(a));  // 회사 플랜 변화 (내 납입 + 회사 매칭 + 손익, 분기 끝에 한 번에)
+      const plan = planAt(DS(b)) - planAt(DS(a));  // 회사 복리후생 변화 (내 납입 + 회사 매칭 + 손익, 분기 끝에 한 번에)
       return { m, dnw, cash, gain, plan, other: dnw - cash - gain - plan };
     });
     const plot = el('div', { class: 'plot' });
@@ -2411,8 +2411,8 @@
       el('div', { class: 'tbl-wrap' }, el('table', { class: 'tbl tight' },
         el('thead', {}, el('tr', {}, el('th', { text: kt('증권 계좌 (연율)', 'Brokerage (annualized)') }), el('th', { class: 'n', text: kt('내 돈 (XIRR)', 'My money (XIRR)') }), el('th', { class: 'n', text: kt('종목 (TWR)', 'Holdings (TWR)') }))),
         el('tbody', {}, row(kt('지난 1년', 'Last 1 year'), broker(y1), twr(y1)), all < y3 && row(kt('지난 3년', 'Last 3 years'), broker(y3), twr(y3)), row(kt('처음부터', 'Since start') + ' (' + vals[0].d.slice(0, 4) + '~)', broker(all), twr(all)),
-          qs.length && row(kt('회사 플랜 (내 납입 기준, ', 'Company plan (my contributions, ') + qs[0].q + '~)', plan, undefined)))),
-      labNote(kt('XIRR은 넣은 날짜와 금액까지 넣어 계산한 내 돈의 연 수익률, TWR은 넣은 시점과 상관없는 종목 성과입니다. XIRR이 더 낮으면 많이 넣은 뒤에 시장이 덜 올랐다는 뜻. 회사 플랜은 회사 매칭도 내 수익으로 칩니다.', 'XIRR is the annual return on my money, counting when and how much I put in; TWR is the holdings\' performance regardless of timing. A lower XIRR means the market rose less after big deposits. For the company plan, the employer match counts as my return.')));
+          qs.length && row(kt('회사 복리후생 (내 납입 기준, ', 'Company benefits (my contributions, ') + qs[0].q + '~)', plan, undefined)))),
+      labNote(kt('XIRR은 넣은 날짜와 금액까지 넣어 계산한 내 돈의 연 수익률, TWR은 넣은 시점과 상관없는 종목 성과입니다. XIRR이 더 낮으면 많이 넣은 뒤에 시장이 덜 올랐다는 뜻. 회사 복리후생은 회사 매칭도 내 수익으로 칩니다.', 'XIRR is the annual return on my money, counting when and how much I put in; TWR is the holdings\' performance regardless of timing. A lower XIRR means the market rose less after big deposits. For company benefits, the employer match counts as my return.')));
   }
 
   // 4. 비상금: 바로 쓸 수 있는 돈이 생활비 몇 달 치인가 (지금, 새 집세 후)
@@ -2428,7 +2428,7 @@
       labStats(labStat(kt('체킹 − 카드 대금', 'Chequing − card owed'), money0(cash)), labStat(kt('월 생활비 (12개월 평균)', 'Monthly spending (12-mo avg)'), money0(exp)), newRent > 0 && labStat(kt('새 집세 후 월 생활비', 'Monthly spending after new rent'), money0(exp2))),
       kv(kt('현금만', 'Cash only'), m(cash, exp) + (newRent > 0 ? ' → ' + m(cash, exp2) : '')),
       nonreg > 0 && kv(kt('현금 + 일반 증권 계좌', 'Cash + non-registered'), m(cash + nonreg, exp) + (newRent > 0 ? ' → ' + m(cash + nonreg, exp2) : '')),
-      labNote(kt('일반 계좌는 팔면 바로 쓸 수 있지만 시세에 따라 달라지고, 팔 때 세금이 생길 수 있습니다. TFSA·RRSP·FHSA와 회사 플랜은 넣지 않았습니다.', 'The non-registered account can be sold for cash, but its value moves with the market and selling can trigger tax. TFSA, RRSP, FHSA and the company plan are left out.')));
+      labNote(kt('일반 계좌는 팔면 바로 쓸 수 있지만 시세에 따라 달라지고, 팔 때 세금이 생길 수 있습니다. TFSA·RRSP·FHSA와 회사 복리후생은 넣지 않았습니다.', 'The non-registered account can be sold for cash, but its value moves with the market and selling can trigger tax. TFSA, RRSP, FHSA and company benefits are left out.')));
   }
 
   // 5. 이상 거래: 지난 90일에서 평소보다 큰 결제, 이틀 안에 같은 금액으로 두 번, 1년 중 가장 큰 결제
@@ -2489,7 +2489,7 @@
         el('tbody', {}, rows.map((r, i) => el('tr', {}, el('td', { text: r.y + (r.part ? '*' : '') }), cell(r.inc), cell(r.exp), cell(r.save, tone(r.save)),
           el('td', { class: 'n', text: r.inc > 0 ? pctTxt(r.save / r.inc).replace('+', '') : '—' }), cell(r.g, tone(r.g)), cell(r.nw),
           el('td', { class: 'n ' + (i && r.nw != null && rows[i - 1].nw != null ? tone(r.nw - rows[i - 1].nw) : 'mute'), text: i && r.nw != null && rows[i - 1].nw != null ? signedMoney(Math.round(r.nw - rows[i - 1].nw)) : '—' })))))),
-      labNote(kt('* 은 은행 기록이 그해 일부만 있거나 진행 중인 해. 투자 수익은 증권 계좌 + 회사 플랜(매칭·배당·손익). 순자산은 체킹 − 카드 + 투자 + 회사 플랜.', '* = partial year (bank records cover only part of it, or the year is in progress). Investment gain = brokerage + company plan (match, dividends, gains). Net worth = chequing − card + investments + company plan.')));
+      labNote(kt('* 은 은행 기록이 그해 일부만 있거나 진행 중인 해. 투자 수익은 증권 계좌 + 회사 복리후생(매칭·배당·손익). 순자산은 체킹 − 카드 + 투자 + 회사 복리후생.', '* = partial year (bank records cover only part of it, or the year is in progress). Investment gain = brokerage + company benefits (match, dividends, gains). Net worth = chequing − card + investments + company benefits.')));
   }
 
   // 8. 세금용 정리: 일반(과세) 계좌의 해마다 실현 손익, 배당·이자. 절세 계좌 안 거래는 참고로만.

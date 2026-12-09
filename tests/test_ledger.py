@@ -72,7 +72,7 @@ check('payroll → income', area('DEMO CORP PAYROLL', 2250, 'payroll') == 'incom
 
 print('# importers: the samples')
 m, r = parse(os.path.join(SAMPLES, 'bank-standard.csv'))
-check('standard bank CSV detected', m and m.NAME == 'Standard bank/card CSV')
+check('standard bank CSV detected', m and m.NAME == 'Standard bank CSV')
 by = {s['account']: s for s in r or []}
 check('one statement per account', set(by) == {'Everyday Chequing', 'Cashback Visa'})
 check('period line used', by['Everyday Chequing']['start'] == '2025-03-01' and by['Everyday Chequing']['end'] == '2025-03-31')
@@ -80,8 +80,8 @@ check('balances chain → checked', all(s['checked'] for s in by.values()))
 check('chequing opening/closing balance', by['Everyday Chequing']['open_bal'] == 4000.0 and by['Everyday Chequing']['close_bal'] == 5712.6)
 check('card balance is what is owed', by['Cashback Visa']['open_bal'] == 612.4 and by['Cashback Visa']['close_bal'] == 145.26)
 
-m, r = parse(os.path.join(SAMPLES, 'invest-activity.csv'))
-check('investment activity detected', m and m.NAME == 'Standard investment CSV')
+m, r = parse(os.path.join(SAMPLES, 'brokerage-activity.csv'))
+check('brokerage activity detected', m and m.NAME == 'Standard brokerage CSV')
 acts = {a['account']: a for a in r or []}
 check('account types from the file', acts['My TFSA']['type'] == 'tfsa' and acts['My Investing']['type'] == 'nonreg')
 buy = next(x for x in acts['My TFSA']['activity'] if x['kind'] == 'buy')
@@ -91,16 +91,16 @@ check('withholding tax is negative', tax['value'] == -0.4 and tax['currency'] ==
 fx = [x for x in acts['My Investing']['activity'] if x['kind'] == 'fx']
 check('fx rows keep their sign and rate', sorted(x['value'] for x in fx) == [-1400.0, 979.02] and all(x['fx'] == 1.43 for x in fx))
 
-m, r = parse(os.path.join(SAMPLES, 'invest-holdings.csv'))
+m, r = parse(os.path.join(SAMPLES, 'brokerage-holdings.csv'))
 h = {a['account']: a['holdings'][0] for a in r or []}
-check('holdings detected', m and m.KIND == 'invest' and set(h) == {'My TFSA', 'My Investing'})
+check('holdings detected', m and m.KIND == 'brokerage' and set(h) == {'My TFSA', 'My Investing'})
 check('cash rows become cash', h['My Investing']['cash'] == {'CAD': 600.0, 'USD': 227.66} and h['My Investing']['fx']['USD'] == 1.438)
 
-m, r = parse(os.path.join(SAMPLES, 'plan-quarterly.csv'))
-check('company plan detected', m and m.KIND == 'plan' and len(r) == 2)
+m, r = parse(os.path.join(SAMPLES, 'benefits-quarterly.csv'))
+check('company benefits detected', m and m.KIND == 'benefits' and len(r) == 2)
 q1 = next(p for p in r if p['start'] == '2025-01-01')
 check('plans in one period are added up', q1['open'] == 20000.0 and q1['employer'] == 1575.0 and q1['plans'] == {'Savings plan': 14356.27, 'Pension plan': 9153.52})
-check('plan rows add up → checked', all(p['checked'] for p in r))
+check('benefits rows add up → checked', all(p['checked'] for p in r))
 
 m, r = parse(os.path.join(SAMPLES, 'maple', 'maple-export.csv'))
 check('example bank importer wins over the generic one', m and m.NAME == 'Maple Bank CSV (example)')
@@ -141,7 +141,7 @@ shutil.rmtree(d, ignore_errors=True)
 
 print('# the whole app on the samples')
 tmp = fresh()
-for f in ('bank-standard.csv', 'invest-activity.csv', 'invest-holdings.csv', 'plan-quarterly.csv', os.path.join('maple', 'maple-export.csv')):
+for f in ('bank-standard.csv', 'brokerage-activity.csv', 'brokerage-holdings.csv', 'benefits-quarterly.csv', os.path.join('maple', 'maple-export.csv')):
     os.makedirs(os.path.dirname(os.path.join(app.STATEMENTS, f)), exist_ok=True)
     shutil.copy(os.path.join(SAMPLES, f), os.path.join(app.STATEMENTS, f))
 check('scan reads every file', app.scan() == 5)
@@ -165,7 +165,7 @@ check('TFSA contribution counted by type', L['insights']['contrib'].get('TFSA', 
 check('withholding listed as a fee', any(f['what'] == 'withholding' for f in L['insights']['fees']))
 check('no benchmark line without prices', inv['portfolio']['bench'] == {})
 P = L['plans']
-check('plan periods labelled as quarters', [q['q'] for q in P['quarters']] == ['2025-Q1', '2025-Q2'] and not P['gaps'] and P['unchecked'] == 0)
+check('benefits periods labelled as quarters', [q['q'] for q in P['quarters']] == ['2025-Q1', '2025-Q2'] and not P['gaps'] and P['unchecked'] == 0)
 W = L['wealth']
 check('net worth buckets', 'chequing' in W and 'card' in W)
 cov = {c['account']: c for c in app.listBank()['coverage']}
@@ -177,11 +177,11 @@ if importers.pdftotext():
     dup = app.rows("SELECT count(*) AS n FROM lines WHERE account = 'Maple Chequing 1234' AND status = 'duplicate'")[0]['n']
     check('the same month as PDF and CSV: lines counted once', dup == 7)
 
-put('plan-again.csv', open(os.path.join(SAMPLES, 'plan-quarterly.csv'), encoding='utf-8').read().replace('283.27,14356.27', '283.27,14356.27\n# again'))
+put('benefits-again.csv', open(os.path.join(SAMPLES, 'benefits-quarterly.csv'), encoding='utf-8').read().replace('283.27,14356.27', '283.27,14356.27\n# again'))
 app.scan()
-check('a plan period read again replaces, not doubles', len(app.plan_data()['quarters']) == 2)
-r = app.importStatementCsv('# a newer download\n' + open(os.path.join(SAMPLES, 'invest-activity.csv'), encoding='utf-8').read())
-check('upload of an investment CSV reports it (not "no new lines")', r.get('other') == 1 and r.get('lines') == 0)
+check('a benefits period read again replaces, not doubles', len(app.plan_data()['quarters']) == 2)
+r = app.importStatementCsv('# a newer download\n' + open(os.path.join(SAMPLES, 'brokerage-activity.csv'), encoding='utf-8').read())
+check('upload of a brokerage CSV reports it (not "no new lines")', r.get('other') == 1 and r.get('lines') == 0)
 check('rows already read are not added twice', app.rows('SELECT count(*) AS n FROM inv_activity')[0]['n'] == 9)
 app.saveSettings({'rent_current': '1650', 'not_a_setting': 'x'})
 s = app.settings()

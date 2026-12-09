@@ -21,7 +21,7 @@ def write_csv(name, header, rows, comment=None):
 
 
 def bank():
-    # Standard bank/card CSV: two accounts in one file, with the balance after each line and the period it covers.
+    # Standard bank CSV: two accounts in one file, with the balance after each line and the period it covers.
     out = []
     bal = 4000.00
     for d, desc, a in [('2025-03-01', 'PRE-AUTHORIZED PAYMENT OAKWOOD RENT', -1650.00), ('2025-03-03', 'ONLINE TRANSFER TO TFSA', -500.00),
@@ -40,7 +40,7 @@ def bank():
 
 
 def invest():
-    # Standard investment CSV: activity (what happened) and holdings (what you own on a day).
+    # Standard brokerage CSV: activity (what happened) and holdings (what you own on a day).
     fx = 1.4300
     usd = round(1400.00 / fx, 2)
     act = [['2025-03-03', 'My TFSA', 'tfsa', 'deposit', '', '', '', '500.00', 'CAD', '', 'Contribution'],
@@ -52,7 +52,7 @@ def invest():
            ['2025-03-26', 'My Investing', 'nonreg', 'dividend', 'USIDX1', '', '', '2.64', 'USD', '', 'Dividend'],
            ['2025-03-26', 'My Investing', 'nonreg', 'tax', 'USIDX1', '', '', '0.40', 'USD', '', 'US withholding tax'],
            ['2025-03-28', 'My TFSA', 'tfsa', 'dividend', 'GLOBAL1', '', '', '2.18', 'CAD', '', 'Distribution']]
-    write_csv('invest-activity.csv', ['date', 'account', 'account_type', 'type', 'symbol', 'quantity', 'price', 'amount', 'currency', 'fx_rate',
+    write_csv('brokerage-activity.csv', ['date', 'account', 'account_type', 'type', 'symbol', 'quantity', 'price', 'amount', 'currency', 'fx_rate',
                                       'description'], act)
     fx31 = 1.4380
     tfsa_cash = round(500.00 - 481.50 + 2.18, 2)
@@ -62,12 +62,12 @@ def invest():
             ['2025-03-31', 'My Investing', 'nonreg', 'USIDX1', 'Demo US Index Fund', '3', 'USD', '760.50', '753.60', '%.4f' % fx31],
             ['2025-03-31', 'My Investing', 'nonreg', 'CASH', 'Cash', '', 'CAD', '600.00', '', ''],
             ['2025-03-31', 'My Investing', 'nonreg', 'CASH', 'Cash', '', 'USD', '%.2f' % usd_cash, '', '%.4f' % fx31]]
-    write_csv('invest-holdings.csv', ['date', 'account', 'account_type', 'symbol', 'name', 'quantity', 'currency', 'market_value', 'book_cost',
+    write_csv('brokerage-holdings.csv', ['date', 'account', 'account_type', 'symbol', 'name', 'quantity', 'currency', 'market_value', 'book_cost',
                                       'fx_rate'], hold)
 
 
 def plan():
-    # Standard company plan CSV: one row per plan per period; opening + parts = closing.
+    # Standard company benefits CSV: one row per plan per period; opening + parts = closing.
     rows, value = [], {'Savings plan': 12000.00, 'Pension plan': 8000.00}
     for (a, b), parts in [(('2025-01-01', '2025-03-31'), {'Savings plan': (1350.00, 675.00, 48.00, 283.27), 'Pension plan': (0.00, 900.00, 32.00, 221.52)}),
                           (('2025-04-01', '2025-06-30'), {'Savings plan': (1350.00, 675.00, 57.43, -120.10), 'Pension plan': (0.00, 900.00, 36.61, -80.00)})]:
@@ -76,7 +76,7 @@ def plan():
             c = round(o + mine + emp + div + gain, 2)
             rows.append([a, b, name] + ['%.2f' % x for x in (o, mine, emp, div, gain, c)])
             value[name] = c
-    write_csv('plan-quarterly.csv', ['start', 'end', 'plan', 'opening_value', 'my_contributions', 'employer_contributions', 'dividends', 'gains',
+    write_csv('benefits-quarterly.csv', ['start', 'end', 'plan', 'opening_value', 'my_contributions', 'employer_contributions', 'dividends', 'gains',
                                      'closing_value'], rows)
 
 

@@ -1,4 +1,4 @@
-# Standard bank / credit card CSV (docs/IMPORT_FORMATS.md#bank-and-card).
+# Standard bank CSV (docs/IMPORT_FORMATS.md#bank-csv): chequing, savings and credit card lines.
 #   Required columns: date (YYYY-MM-DD), description, amount (+ money in, − money out), account
 #   Optional columns: account_type (chequing | savings | card), balance (after this line), post_date (cards), currency
 # One file may hold several accounts; each becomes its own statement. Lines starting with # are comments, except an optional
@@ -13,7 +13,7 @@ import re
 
 from . import DATE, guess_acct_type, num, statement
 
-NAME = 'Standard bank/card CSV'
+NAME = 'Standard bank CSV'
 KIND = 'bank'
 EXT = ('.csv',)
 PRIORITY = 90  # generic: after any bank-specific importer

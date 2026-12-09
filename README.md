@@ -1,7 +1,7 @@
 # Ledger Piggy 🐷 (가계부 꿀꿀이)
 
 A personal finance app that runs on your own computer. It reads the statements you download from your
-bank, credit card, brokerage and employer plan, checks them against their own totals, and shows where
+bank, your brokerage and your company benefits, checks them against their own totals, and shows where
 your money goes and how your net worth moves. No account, no cloud, no subscription.
 
 [한국어 README](README.ko.md)
@@ -13,14 +13,15 @@ open that file in a browser after downloading the code, or visit the project's G
 
 ## What it does
 
-- **Reads statements**: bank and card CSVs, investment activity and holdings, company plan statements,
-  and PDFs through small importers. Each statement is checked: its lines must add up to the printed totals,
+- **Reads statements in three categories**: **Bank** (chequing, savings, credit cards), **Brokerage**
+  (activity and holdings) and **Company benefits** (pension and employee savings plans), as CSV, and PDFs
+  through small importers. Each statement is checked: its lines must add up to the printed totals,
   or the balances must chain. A missing line is flagged, not silently ignored.
 - **Categorizes**: built-in keywords for common Canadian merchants, then it learns from your choices.
   Transfers between your own accounts, card payments and money moved to investments never count as spending.
 - **Analysis**: spending trends and month-end forecast, a 90-day cash forecast, fixed costs and subscriptions,
   unusual charges, investments (time- and money-weighted returns, currency exposure, dividends, withholding tax,
-  realized gains), net worth by day, company plans, a rent scenario and "how many months of cash".
+  realized gains), net worth by day, company benefits, a rent scenario and "how many months of cash".
 - **Korean and English.**
 - **Optional**: ask questions in plain language to a local AI model ([LOCAL_AI.md](docs/LOCAL_AI.md)), a Slack
   login code, a monthly reminder to download statements.
@@ -57,7 +58,7 @@ python tools/make_demo.py --serve
 
 ## Your own statements
 
-1. Download statements from your bank and broker (CSV where possible, PDF otherwise).
+1. Download statements from your bank, brokerage and company benefits provider (CSV where possible, PDF otherwise).
 2. If they are not in the [standard formats](docs/IMPORT_FORMATS.md), either rename the columns in a spreadsheet,
    or add an importer for your bank: [WRITING_IMPORTERS.md](docs/WRITING_IMPORTERS.md). Two complete examples
    (a CSV export and a PDF statement of a made-up bank) are included.

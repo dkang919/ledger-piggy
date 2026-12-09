@@ -1,9 +1,12 @@
 # Statement importers ("readers"). Every .py file in this folder that defines NAME, KIND, EXT, detect() and parse()
 # is picked up automatically. The app tries them by PRIORITY (lower first) and uses the first whose detect() says yes.
 #
-#   KIND 'bank'   → parse() returns a list of statements, one per account:   use statement() below to build each one
-#   KIND 'invest' → parse() returns a list of investment accounts:            {account, type, activity: [...], holdings: [...]}
-#   KIND 'plan'   → parse() returns a list of company plan / pension periods: {start, end, open, mine, employer, div, gain, close, plans}
+# Three categories (KIND), named as in the docs:
+#   KIND 'bank'      → chequing, savings and credit card statements. parse() returns a list of statements, one per account:
+#                      use statement() below to build each one
+#   KIND 'brokerage' → investment accounts. parse() returns a list of accounts: {account, type, activity: [...], holdings: [...]}
+#   KIND 'benefits'  → company benefits (pension and employee savings plans). parse() returns a list of statement periods:
+#                      {start, end, open, mine, employer, div, gain, close, plans}
 #
 # The exact shapes are in docs/WRITING_IMPORTERS.md. Importers never touch the database; they only turn a file into these
 # dicts, so they are easy to test (see tests/test_ledger.py).
@@ -14,7 +17,7 @@ import re
 import shutil
 import subprocess
 
-KINDS = ('bank', 'invest', 'plan')
+KINDS = ('bank', 'brokerage', 'benefits')
 ACCT_TYPES = ('chequing', 'savings', 'card')
 DATE = re.compile(r'^\d{4}-\d{2}-\d{2}$')
 

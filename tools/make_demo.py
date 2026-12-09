@@ -173,7 +173,7 @@ def write_bank(folder, stem, m0, account, acct_type, lines, bal, sign, until):
     return bal
 
 
-# ---------------------------------------------------------------- investments (standard investment CSV: activity + holdings)
+# ---------------------------------------------------------------- brokerage (standard brokerage CSV: activity + holdings)
 class Book:
     def __init__(self, w):
         self.w = w
@@ -284,7 +284,7 @@ def invest_files(w, folder):
             book.add(day(m0, 26), NONREG, 'nonreg', 'tax', round(dv * 0.15, 2), 'USD', 'USIDX1', desc='US WITHHOLDING TAX')
 
     cols = ['date', 'account', 'account_type', 'type', 'symbol', 'quantity', 'price', 'amount', 'currency', 'fx_rate', 'description']
-    with open(os.path.join(folder, 'demo-broker-activity.csv'), 'w', newline='', encoding='utf-8') as f:
+    with open(os.path.join(folder, 'demo-brokerage-activity.csv'), 'w', newline='', encoding='utf-8') as f:
         out = csv.DictWriter(f, cols)
         out.writeheader()
         for r in sorted(book.rows, key=lambda r: (r['date'], r['account'])):
@@ -293,7 +293,7 @@ def invest_files(w, folder):
     # Holdings on two days (about six months ago and the latest market day): the app checks its rebuilt values against these.
     mid = w.months[len(w.months) - 6]
     for d in (max(k for k in w.fx if k <= month_end(mid).isoformat()), w.last_day):
-        with open(os.path.join(folder, 'demo-broker-holdings-%s.csv' % d), 'w', newline='', encoding='utf-8') as f:
+        with open(os.path.join(folder, 'demo-brokerage-holdings-%s.csv' % d), 'w', newline='', encoding='utf-8') as f:
             out = csv.writer(f)
             out.writerow(['date', 'account', 'account_type', 'symbol', 'name', 'quantity', 'currency', 'market_value', 'book_cost', 'fx_rate'])
             for account, typ in ((TFSA, 'tfsa'), (RRSP, 'rrsp'), (NONREG, 'nonreg')):
@@ -308,7 +308,7 @@ def invest_files(w, folder):
     return book
 
 
-# ---------------------------------------------------------------- company plan (standard plan CSV)
+# ---------------------------------------------------------------- company benefits (standard benefits CSV)
 def plan_file(w, folder):
     rnd = w.rnd
     quarters, d = [], w.start
@@ -323,7 +323,7 @@ def plan_file(w, folder):
     if not quarters:  # too short a demo for a whole quarter
         return
     value = {'Savings plan': 12000.0, 'Pension plan': 8000.0}
-    with open(os.path.join(folder, 'demo-employer-plan.csv'), 'w', newline='', encoding='utf-8') as f:
+    with open(os.path.join(folder, 'demo-company-benefits.csv'), 'w', newline='', encoding='utf-8') as f:
         out = csv.writer(f)
         out.writerow(['start', 'end', 'plan', 'opening_value', 'my_contributions', 'employer_contributions', 'dividends', 'gains', 'closing_value'])
         for a, b in quarters:
@@ -349,13 +349,13 @@ SETTINGS = {
 def build(lang, months, seed):
     if os.path.exists(DEMO):
         shutil.rmtree(DEMO)
-    folders = {k: os.path.join(DEMO, 'statements', k) for k in ('bank', 'invest', 'plan')}
+    folders = {k: os.path.join(DEMO, 'statements', k) for k in ('bank', 'brokerage', 'benefits')}
     for p in folders.values():
         os.makedirs(p)
     w = World(months, seed)
     bank_files(w, folders['bank'])
-    invest_files(w, folders['invest'])
-    plan_file(w, folders['plan'])
+    invest_files(w, folders['brokerage'])
+    plan_file(w, folders['benefits'])
 
     app = load_app()
     app.connect()

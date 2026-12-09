@@ -1,4 +1,5 @@
-# Standard company plan / pension CSV (docs/IMPORT_FORMATS.md#company-plans). One row per statement period
+# Standard company benefits CSV (docs/IMPORT_FORMATS.md#company-benefits-csv): pension and employee savings plans.
+# One row per statement period
 # (quarter, month or year — periods must not overlap). Several rows with the same period and different `plan` names
 # are added together and shown as a breakdown (e.g. a savings plan and a pension plan from the same employer).
 #   Required: start, end, opening_value, closing_value
@@ -9,8 +10,8 @@ import io
 
 from . import DATE, num
 
-NAME = 'Standard company plan CSV'
-KIND = 'plan'
+NAME = 'Standard company benefits CSV'
+KIND = 'benefits'
 EXT = ('.csv',)
 PRIORITY = 80  # its columns are distinctive, so it can go before the bank CSV
 REQUIRED = {'start', 'end', 'opening_value', 'closing_value'}

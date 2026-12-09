@@ -18,7 +18,7 @@ ledger/importers/*.py  ── detect() / parse() ──┐             │  ▼
 | File | What it does |
 |---|---|
 | `ledger/app.py` | The server (Python's `http.server`, no framework) and every API call the screen makes. Reads new files on start and when the screen opens. |
-| `ledger/importers/` | One file per format. See [WRITING_IMPORTERS.md](WRITING_IMPORTERS.md). |
+| `ledger/importers/` | One file per format, each in one of three categories: bank, brokerage, company benefits. See [WRITING_IMPORTERS.md](WRITING_IMPORTERS.md). |
 | `ledger/rules.py` | Pure functions: the kind of a line (purchase, transfer, payroll…), the merchant name, built-in category keywords, your rules from Settings. |
 | `ledger/portfolio.py` | Rebuilds daily positions and values from investment activity and holdings; downloads prices (Yahoo Finance) and USD/CAD (Bank of Canada). |
 | `ledger/llm.py` | "Ask Piggy": a local model (Ollama) answers questions by calling read-only lookups. See [LOCAL_AI.md](LOCAL_AI.md). |
@@ -47,8 +47,8 @@ computed from that. Changing a date range never asks the server again.
 | `transactions`, `items` | what the analysis counts; one transaction can be split over categories |
 | `overrides`, `category_log` | your merchant rules and the history of category changes |
 | `settings` | your settings (also kept in `data/settings.json`, so they survive a rebuilt database) |
-| `inv_accounts`, `inv_activity`, `inv_snapshots`, `inv_files` | investment accounts, activity rows, holdings checkpoints, files read |
-| `plan_periods`, `plan_files` | company plan statements |
+| `inv_accounts`, `inv_activity`, `inv_snapshots`, `inv_files` | brokerage: investment accounts, activity rows, holdings checkpoints, files read |
+| `plan_periods`, `plan_files` | company benefits statements |
 | `prices`, `fx` | downloaded daily closes and USD/CAD, refreshed at most once an hour |
 
 To start over, stop the app and delete `data/ledger.duckdb`; everything is read again from
@@ -60,7 +60,7 @@ To start over, stop the app and delete `data/ledger.duckdb`; everything is read 
 - Bank cash and card balances are rebuilt day by day from each account's latest closing balance and its
   lines, and checked against every statement's closing balance.
 - Investments: positions × that day's close (+ broker cash), in CAD.
-- Company plans: the latest statement's closing value, carried forward until the next one.
+- Company benefits: the latest statement's closing value, carried forward until the next one.
 
 ## Static pages
 

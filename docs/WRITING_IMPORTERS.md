@@ -10,14 +10,14 @@ Two complete, commented examples for a made-up bank are included. Copy one and c
 | [`example_maple_csv.py`](../ledger/importers/example_maple_csv.py) | a bank's own CSV (its column names, `MM/DD/YYYY`, newest first) | [`samples/maple/maple-export.csv`](../samples/maple/maple-export.csv) |
 | [`example_maple_pdf.py`](../ledger/importers/example_maple_pdf.py) | a PDF statement, checked against its printed totals | [`samples/maple/maple-chequing-2025-03.pdf`](../samples/maple/maple-chequing-2025-03.pdf) |
 
-The standard formats ([IMPORT_FORMATS.md](IMPORT_FORMATS.md)) are importers too: `bank_csv.py`,
-`invest_csv.py`, `plan_csv.py`.
+The standard formats ([IMPORT_FORMATS.md](IMPORT_FORMATS.md)) are importers too, one per category:
+`bank_csv.py` (Bank), `brokerage_csv.py` (Brokerage), `benefits_csv.py` (Company benefits).
 
 ## The contract
 
 ```python
 NAME = 'Maple Bank CSV'      # shown in the Statements tab
-KIND = 'bank'                # 'bank', 'invest' or 'plan'
+KIND = 'bank'                # the category: 'bank', 'brokerage' or 'benefits'
 EXT = ('.csv',)              # file types it can read
 PRIORITY = 20                # lower is tried first; the standard formats are 80-90
 
@@ -66,7 +66,7 @@ How a statement is checked, best first:
 
 Give `open_bal` / `close_bal` when you can: net worth is rebuilt from them.
 
-### KIND = 'invest': a list of accounts
+### KIND = 'brokerage': a list of accounts
 
 ```python
 {'account': 'My TFSA', 'type': 'tfsa',       # tfsa rrsp fhsa resp rrif lira nonreg other
@@ -79,10 +79,10 @@ Give `open_bal` / `close_bal` when you can: net worth is rebuilt from them.
                               'market_value': 260.0, 'book_cost': 250.0}]}]}
 ```
 
-`invest_csv.py` shows how the signs and the quantity of buys and sells are normalised. Rows that were
+`brokerage_csv.py` shows how the signs and the quantity of buys and sells are normalised. Rows that were
 already read (same date, kind, symbol, value and quantity) are skipped, so overlapping downloads are fine.
 
-### KIND = 'plan': a list of periods
+### KIND = 'benefits': a list of periods
 
 ```python
 {'start': 'YYYY-MM-DD', 'end': 'YYYY-MM-DD', 'open': 0.0, 'close': 0.0,

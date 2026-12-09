@@ -1,0 +1,15 @@
+# Your data: never commit these
+data/
+statements/
+/demo/
+
+# Python and OS files
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# Editor and tool settings
+.claude/
+.vscode/
+.idea/

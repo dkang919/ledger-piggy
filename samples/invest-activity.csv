@@ -1,0 +1,10 @@
+date,account,account_type,type,symbol,quantity,price,amount,currency,fx_rate,description
+2025-03-03,My TFSA,tfsa,deposit,,,,500.00,CAD,,Contribution
+2025-03-03,My TFSA,tfsa,buy,GLOBAL1,15,32.10,481.50,CAD,,Buy Demo Global Equity Fund
+2025-03-10,My Investing,nonreg,deposit,,,,2000.00,CAD,,Transfer from bank
+2025-03-10,My Investing,nonreg,fx,,,,-1400.00,CAD,1.4300,Currency exchange CAD to USD
+2025-03-10,My Investing,nonreg,fx,,,,979.02,USD,1.4300,Currency exchange CAD to USD
+2025-03-11,My Investing,nonreg,buy,USIDX1,3,251.20,753.60,USD,,Buy Demo US Index Fund
+2025-03-26,My Investing,nonreg,dividend,USIDX1,,,2.64,USD,,Dividend
+2025-03-26,My Investing,nonreg,tax,USIDX1,,,0.40,USD,,US withholding tax
+2025-03-28,My TFSA,tfsa,dividend,GLOBAL1,,,2.18,CAD,,Distribution

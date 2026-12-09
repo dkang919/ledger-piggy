@@ -1,0 +1,6 @@
+date,account,account_type,symbol,name,quantity,currency,market_value,book_cost,fx_rate
+2025-03-31,My TFSA,tfsa,GLOBAL1,Demo Global Equity Fund,15,CAD,489.00,481.50,
+2025-03-31,My TFSA,tfsa,CASH,Cash,,CAD,20.68,,
+2025-03-31,My Investing,nonreg,USIDX1,Demo US Index Fund,3,USD,760.50,753.60,1.4380
+2025-03-31,My Investing,nonreg,CASH,Cash,,CAD,600.00,,
+2025-03-31,My Investing,nonreg,CASH,Cash,,USD,227.66,,1.4380

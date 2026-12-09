@@ -1,0 +1,14 @@
+# period: 2025-03-01 2025-03-31
+date,description,amount,account,account_type,balance
+2025-03-01,PRE-AUTHORIZED PAYMENT OAKWOOD RENT,-1650.00,Everyday Chequing,chequing,2350.00
+2025-03-03,ONLINE TRANSFER TO TFSA,-500.00,Everyday Chequing,chequing,1850.00
+2025-03-14,DEMO CORP PAYROLL,2250.00,Everyday Chequing,chequing,4100.00
+2025-03-20,CASHBACK VISA PAYMENT,-612.40,Everyday Chequing,chequing,3487.60
+2025-03-24,E-TRANSFER SENT ALEX K,-25.00,Everyday Chequing,chequing,3462.60
+2025-03-28,DEMO CORP PAYROLL,2250.00,Everyday Chequing,chequing,5712.60
+2025-03-02,GREENLEAF GROCER #102,-64.12,Cashback Visa,card,676.52
+2025-03-05,BLUE DOOR CAFE,-12.80,Cashback Visa,card,689.32
+2025-03-09,CITY TRANSIT FARE,-3.35,Cashback Visa,card,692.67
+2025-03-20,PAYMENT - THANK YOU,612.40,Cashback Visa,card,80.27
+2025-03-22,STREAMFLIX STREAMING,-16.99,Cashback Visa,card,97.26
+2025-03-27,NORTHWIND CLOTHING,-48.00,Cashback Visa,card,145.26

@@ -1,0 +1,5 @@
+start,end,plan,opening_value,my_contributions,employer_contributions,dividends,gains,closing_value
+2025-01-01,2025-03-31,Savings plan,12000.00,1350.00,675.00,48.00,283.27,14356.27
+2025-01-01,2025-03-31,Pension plan,8000.00,0.00,900.00,32.00,221.52,9153.52
+2025-04-01,2025-06-30,Savings plan,14356.27,1350.00,675.00,57.43,-120.10,16318.60
+2025-04-01,2025-06-30,Pension plan,9153.52,0.00,900.00,36.61,-80.00,10010.13

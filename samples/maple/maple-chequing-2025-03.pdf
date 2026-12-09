@@ -1,0 +1,32 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 779 >>
+stream
+BT /F1 11 Tf 14 TL 56 740 Td (MAPLE BANK) Tj T* (Everyday Chequing Statement) Tj T* (Account number: ****1234) Tj T* (Statement period: March 1, 2025 to March 31, 2025) Tj T* (Opening balance $2,000.00) Tj T* (Date Description Amount Balance) Tj T* (Mar 02 GROCERY MART #12 -45.20 1,954.80) Tj T* (Mar 03 ONLINE TRANSFER TO TFSA -500.00 1,454.80) Tj T* (Mar 14 DEMO CORP PAYROLL 2,150.00 3,604.80) Tj T* (Mar 15 CITY HYDRO -78.35 3,526.45) Tj T* (Mar 20 MAPLE VISA PAYMENT -727.20 2,799.25) Tj T* (Mar 28 DEMO CORP PAYROLL 2,150.00 4,949.25) Tj T* (Mar 31 PRE-AUTHORIZED PAYMENT OAKWOOD RENT -1,600.00 3,349.25) Tj T* (Total deposits $4,300.00) Tj T* (Total withdrawals $2,950.75) Tj T* (Closing balance $3,349.25) Tj T* (This is a made-up sample statement for testing.) Tj T* ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000001071 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1141
+%%EOF

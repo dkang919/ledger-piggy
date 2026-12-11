@@ -8,8 +8,8 @@
 
 ![분석 개요](docs/screenshots/02-overview.png)
 
-**설치 없이 보기:** 지어낸 데이터로 만든 웹 데모가 [`docs/demo/`](docs/demo/index.html)에 있습니다.
-코드를 내려받아 그 파일을 브라우저로 열거나, 이 프로젝트의 GitHub Pages 주소로 들어가면 됩니다.
+**설치 없이 보기:** 웹 데모 <https://dkang919.github.io/ledger-piggy/demo/?lang=ko> (지어낸 데이터, 바꾼 내용은 저장되지 않음).
+같은 페이지가 [`docs/demo/`](docs/demo/index.html)에 있어서, 내려받은 파일을 브라우저로 바로 열어도 됩니다.
 
 ## 하는 일
 

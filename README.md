@@ -8,8 +8,9 @@ your money goes and how your net worth moves. No account, no cloud, no subscript
 
 ![Analysis overview](docs/screenshots/02-overview.png)
 
-**Try it without installing anything:** the web demo (made-up data) is in [`docs/demo/`](docs/demo/index.html);
-open that file in a browser after downloading the code, or visit the project's GitHub Pages site.
+**Try it without installing anything:** open the web demo at <https://dkang919.github.io/ledger-piggy/>
+(made-up data; changes are not saved). The same page is in [`docs/demo/`](docs/demo/index.html) and also
+works when opened straight from your disk.
 
 ## What it does
 

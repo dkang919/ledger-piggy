@@ -43,6 +43,9 @@ PROV = re.compile(r'\s+(ON|BC|AB|QC|NS|NB|MB|SK|PE|NL|YT|NT|NU|CA|USA?)$')
 CITIES = ('TORONTO', 'MONTREAL', 'VANCOUVER', 'CALGARY', 'EDMONTON', 'OTTAWA', 'WINNIPEG', 'QUEBEC', 'HAMILTON', 'KITCHENER', 'WATERLOO',
           'LONDON', 'HALIFAX', 'VICTORIA', 'SASKATOON', 'REGINA', 'MISSISSAUGA', 'BRAMPTON', 'SURREY', 'BURNABY', 'RICHMOND', 'MARKHAM',
           'VAUGHAN', 'OAKVILLE', 'GATINEAU', 'LAVAL', 'INTERNET')
+# Short names that stay in capitals when an ALL-CAPS description becomes Title Case (ATM WITHDRAWAL -> ATM Withdrawal, not Atm).
+ACRONYMS = {'ABM', 'AMC', 'ATM', 'BBQ', 'BP', 'CAD', 'CN', 'CRA', 'CVS', 'DQ', 'ETF', 'FHSA', 'GST', 'HBC', 'HST', 'IGA', 'IKEA', 'KFC',
+            'LCBO', 'PC', 'PST', 'QST', 'RRSP', 'SAQ', 'TFSA', 'TTC', 'UPS', 'USD'}
 
 
 def merchant_of(desc):
@@ -62,6 +65,7 @@ def merchant_of(desc):
     raw = re.sub(r'\s{2,}', ' ', raw).strip(' -*')
     if raw and raw == raw.upper():
         raw = re.sub(r'\b[a-z]', lambda m: m.group(0).upper(), raw.lower())
+        raw = re.sub(r'\b[A-Za-z]+\b', lambda m: m.group(0).upper() if m.group(0).upper() in ACRONYMS else m.group(0), raw)  # ATM Withdrawal, not Atm Withdrawal
     return (raw or desc)[:100]
 
 

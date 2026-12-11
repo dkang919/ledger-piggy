@@ -352,7 +352,7 @@
       bm_title: '투자 수익률 비교 (시간가중, CAD)', bm_me: '내 투자', bm_hint: '내 수익률은 넣고 뺀 돈의 영향을 뺀 시간가중 수익률입니다. 비교 지수(미국 S&P 500, 캐나다 TSX ETF, 주가를 받을 수 있을 때)는 CAD로 바꿔 비교. 기간 처음 = 100. 끌면 구간 변화.',
       ex_title: '노출도', ex_ccy: '통화 (종목 + 증권 현금)', ex_type: '계좌 종류', ex_reg: '절세 계좌 (TFSA·FHSA·RRSP)', ex_nonreg: '일반 계좌', ex_conc: '종목 비중 (상위 5)',
       ex_hint: '사실만 보여줍니다. 투자 판단은 하지 않습니다.',
-      hd_title: '보유 종목', hd_qty: '수량', hd_price: '지금 가격', hd_hint: '계좌를 합친 값입니다. 누르면 가격 차트와 내 매매 기록.',
+      hd_title: '보유 종목', hd_qty: '수량', hd_price: '지금 가격', hd_hint: '계좌를 합친 값입니다. 비중은 증권 계좌 현금까지 넣은 합계 기준. 누르면 가격 차트와 내 매매 기록.', hd_cash: '현금 (증권 계좌)',
       sy_hint: '막대 = 내가 사고판 수량. 끌면 구간 가격 변화.', sy_traded: '매매 수량', sy_price: '가격', sy_trades: '매매 기록', sy_buy: '매수', sy_sell: '매도',
       at_title: '순자산 변화 쪼개기 (월별)', at_cash: '번 돈 − 쓴 돈', at_gain: '투자 수익', at_other: '기타', at_dnw: '순자산 변화',
       at_hint: '순자산 변화 = 현금 순이익 + 투자 수익 + 기타. 기타는 확인 전 줄, 카드 게시일 차이, 분류하지 않은 내 계좌 이동 등입니다.',
@@ -373,14 +373,14 @@
       gl_title: '목표 계산기', gl_target: '목표 금액:', gl_ret: '가정 연 수익률:', gl_save: '월 저축 (지난 12개월 평균)', gl_when: '목표까지', gl_months: '{y}년 {m}개월',
       gl_never: '30년 안에 안 닿음', gl_y: '년', gl_hint: '지금 순자산 + 매달 저축 + 직접 넣은 가정 수익률로 계산한 시나리오입니다. 예측이나 조언이 아닙니다.',
       pl_title: '회사 복리후생 (연금·직원 저축)', pl_kind: '회사 복리후생', pl_sub: '명세서 기준일', pl_value: '가치', pl_mine: '내 납입', pl_emp: '회사 매칭',
-      pl_gain: '손익 + 배당', pl_mine_t: '내가 넣은 돈 (합계)', pl_emp_t: '회사가 넣어 준 돈', pl_gain_t: '손익 + 배당 (합계)', pl_ror: '개인 수익률', pl_since: '처음부터',
+      pl_gain: '손익 + 배당', pl_mine_t: '내가 넣은 돈 (합계)', pl_emp_t: '회사가 넣어 준 돈', pl_gain_t: '손익 + 배당 (합계)', pl_open_t: '첫 명세서 전 잔액', pl_ror: '개인 수익률', pl_since: '처음부터',
       pl_hint: '명세서 {n}개 기준, 마지막 {d}. 내 납입은 월급에서 빠져나가 은행 계좌에 들어오지 않은 돈입니다. 순자산에는 명세서 끝 값을 다음 명세서 끝까지 이어서 씁니다.',
       pl_warn: '(이어지지 않는 기간이나 합계가 안 맞는 명세서가 있습니다)',
       w_title: '순자산', w_by_asset: '자산별', w_by_account: '계좌별', w_by_kind: '종류별', w_total: '순자산', w_assets: '자산 합계', w_debt: '빚',
       w_bank: '은행 현금', w_chequing: '은행 계좌', w_broker_cash: '증권 계좌 현금', w_cash: '현금', w_stocks: '주식', w_card: '카드 갚을 돈', w_invest: '투자',
       w_value: '금액', w_weight: '비중', w_unreal: '평가 손익', w_realized: '실현 손익',
       w_hint: '순자산 = 은행 현금 + 투자(종목 × 그날 종가 + 증권 현금) − 카드 갚을 돈. 투자 기록이 시작되기 전은 순자산 선이 없습니다. 끌면 구간 변화.',
-      w_asof: '은행 {b} · 카드 {c} 명세서까지 · 주가 {p} (Yahoo Finance, 환율 캐나다 은행)',
+      w_asof: '명세서: 은행 {b}, 카드 {c}까지 · 주가 {p} (Yahoo Finance, 환율: 캐나다 은행)',
       rz_title: '판 종목과 실현 손익', rz_none: '판 기록이 없습니다.', rz_year: '{y}년 실현 손익', rz_date: '날짜', rz_asset: '종목', rz_proceeds: '판 돈',
       rz_cost: '원가', rz_gain: '실현 손익', rz_unknown: '원가 모름',
       rz_hint: '평균 단가법 (CAD, 판 날 환율). 기록(Activity)이 시작되기 전에 산 종목을 다 팔면 원가를 몰라 "원가 모름"입니다. 더 오래된 매매 기록(activity)을 넣으면 채울 수 있습니다.',
@@ -406,7 +406,7 @@
       ov_same_file: '같은 파일을 두 번 올림 (내용이 똑같음, 이름만 다름)', ov_pdf_pdf: '같은 기간의 PDF를 두 번 올림 (다시 받은 파일)',
       ov_csv_csv: '같은 기간의 CSV를 두 번 올림', ov_pdf_csv: '같은 기간을 PDF와 CSV로 둘 다 올림',
       ov_lines: '겹친 줄 보기', ov_clean: '정리하기: 거래마다 한 줄만 남기기 ({n}줄 빼기)',
-      ov_done: '{n}줄을 뺐습니다. 이제 거래마다 한 줄입니다. (먼저 올린 명세서 쪽을 남김, 뺀 줄은 시트에 duplicate로 남음)',
+      ov_done: '{n}줄을 뺐습니다. 이제 거래마다 한 줄입니다. (먼저 올린 명세서 쪽을 남김. 뺀 줄은 지우지 않고 중복으로 표시)',
       bank_overlap: ' 다른 명세서에 이미 있던 {o}줄은 뺐습니다.',
       acct_card: '카드', acct_chequing: '체킹', acct_savings: '저축',
       st_new: '확인 필요', st_imported: '가져옴', st_matched: '짝지음',
@@ -423,7 +423,7 @@
       err_statement_dup: '이미 올린 명세서입니다 (같은 계좌, 같은 기간).', err_network: '연결이 끊겼습니다. 다시 시도하세요.',
       err_photo_missing: '보관된 파일을 찾을 수 없습니다.', err_no_project: 'Settings 탭의 gcp_project가 비어 있습니다.',
       err_ai_format: '명세서를 읽지 못했습니다. 다시 읽기를 눌러 보세요.',
-      err_no_setup: '시트가 준비되지 않았습니다. 편집기에서 setup을 먼저 실행하세요.', err_busy: '다른 작업이 진행 중입니다. 잠시 후 다시 시도하세요.',
+      err_busy: '다른 작업이 진행 중입니다. 잠시 후 다시 시도하세요.',
       err_date: '날짜 형식이 올바르지 않습니다.', err_type: '구분이 올바르지 않습니다.', err_merchant: '상호를 입력하세요.', err_total: '금액이 올바르지 않습니다.',
       err_items: '품목이 한 줄 이상 있어야 합니다.', err_area: '카테고리가 올바르지 않습니다.', err_not_found: '내역을 찾을 수 없습니다.', err_setting: '설정값이 올바르지 않습니다.'
     },
@@ -437,7 +437,7 @@
       goal: 'Savings goal', no_goal: 'Set a monthly savings goal below to see progress.',
       to_review: 'Statement lines to review', recent: 'Recent', empty: 'No entries.', no_data: 'No data.',
       acct_title: 'Statements (confirmed date per account)', acct_none: 'No statements yet. Put files in the statements folder or upload a CSV or PDF in Statements (formats: docs/IMPORT_FORMATS.md).',
-      acct_ok: 'confirmed to {d} · {n} days ago', acct_ok0: 'confirmed to {d} · today', acct_ok1: 'confirmed to {d} · yesterday', acct_due: 'confirmed to {d} · {n} days → time to upload a new statement',
+      acct_ok: 'confirmed to {d} · {n} days ago', acct_ok0: 'confirmed to {d} · today', acct_ok1: 'confirmed to {d} · yesterday', acct_due: 'confirmed to {d} · {n} days ago, time for a new statement',
       acct_upload: 'Upload statements',
       unconfirmed_note: 'After {d} no statement is in yet, so the numbers are incomplete.',
       asof: 'Confirmed to', asof_short: 'Confirmed', asof_hint: 'The last day covered by every account\'s statement. Analysis counts up to this day.',
@@ -468,7 +468,7 @@
       key_income: 'Income', key_expense: 'Spending', key_net: 'Net',
       where_title: 'Where the income went', left_money: 'Left over', over_income: 'You spent {x} more than you earned.',
       pace_title: 'Spending pace (by day of month)', this_month: 'This month', last_month: 'Last month', day_unit: '',
-      pace_less: '{x} less than last month by this day', pace_more: '{x} more than last month by this day',
+      pace_less: '{x} less than at this point last month', pace_more: '{x} more than at this point last month',
       by_area: 'Spending by category', of_expense: 'of spending', of_income: 'of income', tax_line: 'Tax',
       income_sources: 'Income sources', top_merchants: 'Top places', other_currency: 'Non-CAD entries not included: {n}',
       month_unit: '',
@@ -511,12 +511,12 @@
       dv_overview: 'Overview', dv_flow: 'Cash flow', dv_invest: 'Investing', dv_wealth: 'Net worth', dv_insight: 'Patterns & opportunities', dv_plan: 'Planning',
       ov_title2: 'At a glance', ov_nw30: 'Net worth, 30 days', ov_nw365: 'Net worth, 1 year', ov_month_save: 'Saved this month (confirmed)', ov_gain30: 'Investment gain, 30 days', ov_twr1: 'Investment return, 1 year',
       ov_no_alerts: 'Nothing stands out.',
-      al_forecast: 'This month\'s spending is heading to {x} ({p} vs usual).', al_sub: '{m} costs {p} more than at first.', al_idle: '{x} more than your buffer is sitting in chequing.',
-      al_conc: '{p} of your investments is one stock ({s}).',
+      al_forecast: 'This month\'s spending is on track for {x} ({p} vs usual).', al_sub: '{m} now costs {p} more than at first.', al_idle: 'Chequing holds {x} more than your buffer.',
+      al_conc: '{p} of your investments are in one stock ({s}).',
       bm_title: 'Investment return vs benchmarks (time-weighted, CAD)', bm_me: 'My investments', bm_hint: 'Time-weighted, so money put in or taken out does not count as return. Benchmarks (US S&P 500 and Canadian TSX ETFs, when prices can be downloaded) are converted to CAD. Range start = 100. Drag to see a change.',
       ex_title: 'Exposure', ex_ccy: 'Currency (stocks + brokerage cash)', ex_type: 'Account type', ex_reg: 'Registered (TFSA, FHSA, RRSP)', ex_nonreg: 'Non-registered', ex_conc: 'Top 5 holdings',
       ex_hint: 'Facts only, no investment advice.',
-      hd_title: 'Holdings', hd_qty: 'Shares', hd_price: 'Price now', hd_hint: 'Combined across accounts. Tap for the price chart and your trades.',
+      hd_title: 'Holdings', hd_qty: 'Shares', hd_price: 'Price now', hd_hint: 'Combined across accounts. Weight counts brokerage cash too. Tap for the price chart and your trades.', hd_cash: 'Cash (brokerage)',
       sy_hint: 'Bars = shares you bought or sold. Drag to see a change.', sy_traded: 'Shares traded', sy_price: 'Price', sy_trades: 'Trades', sy_buy: 'Buy', sy_sell: 'Sell',
       at_title: 'What moved net worth (monthly)', at_cash: 'Earned − spent', at_gain: 'Investment gain', at_other: 'Other', at_dnw: 'Net worth change',
       at_hint: 'Net worth change = cash net + investment gain + other. Other covers unreviewed lines, card posting delays and own-account moves not classified.',
@@ -537,14 +537,14 @@
       gl_title: 'Goal calculator', gl_target: 'Target:', gl_ret: 'Assumed yearly return:', gl_save: 'Monthly saving (last 12 months)', gl_when: 'Time to target', gl_months: '{y} yr {m} mo',
       gl_never: 'Not within 30 years', gl_y: 'y', gl_hint: 'A scenario from current net worth, monthly saving and the return you enter. Not a prediction or advice.',
       pl_title: 'Company benefits (pension, employee savings)', pl_kind: 'Company benefits', pl_sub: 'statement as of', pl_value: 'Value', pl_mine: 'My contributions', pl_emp: 'Employer match',
-      pl_gain: 'Gains + dividends', pl_mine_t: 'I put in (total)', pl_emp_t: 'Employer put in', pl_gain_t: 'Gains + dividends (total)', pl_ror: 'Personal return', pl_since: 'since start',
+      pl_gain: 'Gains + dividends', pl_mine_t: 'I put in (total)', pl_emp_t: 'Employer put in', pl_gain_t: 'Gains + dividends (total)', pl_open_t: 'Balance before first statement', pl_ror: 'Personal return', pl_since: 'since start',
       pl_hint: 'From {n} statements, latest {d}. My contributions come out of pay before it reaches the bank. Net worth carries each statement-end value forward to the next one.',
       pl_warn: '(some periods do not chain or a statement does not add up)',
       w_title: 'Net worth', w_by_asset: 'By asset', w_by_account: 'By account', w_by_kind: 'By type', w_total: 'Net worth', w_assets: 'Total assets', w_debt: 'Debt',
       w_bank: 'Bank cash', w_chequing: 'Bank accounts', w_broker_cash: 'Brokerage cash', w_cash: 'Cash', w_stocks: 'Stocks', w_card: 'Card balance', w_invest: 'Investments',
       w_value: 'Amount', w_weight: 'Weight', w_unreal: 'Unrealized', w_realized: 'Realized',
       w_hint: 'Net worth = bank cash + investments (shares × that day\'s close + brokerage cash) − card balance. No net worth line before investment records start. Drag to see a change.',
-      w_asof: 'Bank to {b} · card to {c} statements · prices {p} (Yahoo Finance, FX Bank of Canada)',
+      w_asof: 'Statements: bank to {b}, card to {c} · prices {p} (Yahoo Finance; FX: Bank of Canada)',
       rz_title: 'Sales and realized gains', rz_none: 'No sales yet.', rz_year: '{y} realized', rz_date: 'Date', rz_asset: 'Asset', rz_proceeds: 'Proceeds',
       rz_cost: 'Cost', rz_gain: 'Realized', rz_unknown: 'cost unknown',
       rz_hint: 'Average cost (CAD at the sale date\'s rate). Shares bought before the Activity records start and fully sold show "cost unknown"; adding older activity rows fills them in.',
@@ -570,7 +570,7 @@
       ov_same_file: 'Same file uploaded twice (identical content, different name)', ov_pdf_pdf: 'Same period uploaded twice as PDF (downloaded again)',
       ov_csv_csv: 'Same period uploaded twice as CSV', ov_pdf_csv: 'Same period uploaded as both PDF and CSV',
       ov_lines: 'Show overlapping lines', ov_clean: 'Clean up: keep one line per entry (remove {n})',
-      ov_done: 'Removed {n} lines. Each entry now appears once. (The earlier statement was kept; removed lines stay in the sheet as duplicate.)',
+      ov_done: 'Removed {n} lines. Each entry now appears once. (The earlier statement was kept; removed lines are not deleted, just marked as duplicates.)',
       bank_overlap: ' {o} lines already in another statement were left out.',
       acct_card: 'Card', acct_chequing: 'Chequing', acct_savings: 'Savings',
       st_new: 'To review', st_imported: 'Imported', st_matched: 'Linked',
@@ -585,7 +585,7 @@
       err_statement_dup: 'This statement was already uploaded (same account and period).', err_network: 'Connection lost. Try again.',
       err_photo_missing: 'The stored file was not found.', err_no_project: 'gcp_project is empty in the Settings tab.',
       err_ai_format: 'The statement could not be read. Try Read again.',
-      err_no_setup: 'The sheet is not ready. Run setup in the editor first.', err_busy: 'Another task is running. Try again shortly.',
+      err_busy: 'Another task is running. Try again shortly.',
       err_date: 'The date is not valid.', err_type: 'The type is not valid.', err_merchant: 'Enter a merchant.', err_total: 'The amount is not valid.',
       err_items: 'At least one item is required.', err_area: 'The category is not valid.', err_not_found: 'Entry not found.', err_setting: 'The setting is not valid.'
     }
@@ -989,6 +989,7 @@
 
     (bottom < 0 ? [bottom, 0, top] : [0, top / 2, top]).forEach(v => {
       svg.append(svgEl('line', { x1: pad.l, x2: W - pad.r, y1: y(v), y2: y(v), stroke: v === 0 && bottom < 0 ? '#383835' : 'var(--line)', 'stroke-width': 1 }));
+      if (v === bottom && bottom < 0 && y(bottom) - y(0) < 12) return;  // 0 바로 밑의 작은 마이너스 눈금은 글자가 0과 겹치니 선만 긋는다
       text(shortMoney(v), { x: pad.l - 6, y: y(v) + 4, 'text-anchor': 'end' });
     });
     const every = cfg.ticksAll && inner / n < 30 ? 2 : 1;
@@ -1526,7 +1527,7 @@
     const plot = el('div', { class: 'plot' });
     later(() => plotChart(plot, { labels: t('wd_names').split(','), ticksAll: true,
       bars: [{ name: t('m_spend'), colors: avg.map((_, i) => (i >= 5 ? 'var(--out)' : '#a8545a')), values: avg }] }));
-    return card(cls, 'wd_title', plot, weekday > 0 && el('div', { class: 'mute small', text: fill('wd_note', { x: (weekend / weekday).toFixed(1) }) }));
+    return card(cls, 'wd_title', plot, weekday > 0 && weekend > 0 && el('div', { class: 'mute small', text: fill('wd_note', { x: (weekend / weekday).toFixed(1) }) }));  // 주말 거래가 없으면 '0.0배'라고 쓰지 않는다
   }
 
   // 고정 지출 찾기: 같은 가게(이름 열쇠)에서 비슷한 금액이 일정한 간격으로 나간 것.
@@ -1756,7 +1757,7 @@
           row(t('income_total'), pi, ci, true),
           row(t('expense_total'), pe, ce),
           el('tr', {}, el('td', { text: t('savings_rate') }), el('td', { class: 'n mute', text: pct(r0) }), el('td', { class: 'n', text: pct(r1) }),
-            el('td', { class: 'n', text: r0 != null && r1 != null ? (r1 - r0 >= 0 ? '+' : '−') + Math.abs(Math.round((r1 - r0) * 1000) / 10) + 'p' : '—' })),
+            el('td', { class: 'n', text: r0 != null && r1 != null ? (r1 - r0 >= 0 ? '+' : '−') + Math.abs(Math.round((r1 - r0) * 1000) / 10) + (lang === 'en' ? ' pp' : '%p') : '—' })),
           areas.map(r => row(areaName(r.id), r.v[0], r.v[1], false, areaColor(r.id), () => openDetail('area', r.id)))))),
       el('div', { class: 'mute small', text: t('yoy_hint') }));
   }
@@ -1979,9 +1980,10 @@
         { name: t('pl_gain'), color: '#e0b25c', values: qs.map(q => round2(q.gain + q.div)) }],
       lines: [{ name: t('pl_value'), color: 'var(--ink)', width: 2.4, dots: true, values: qs.map(q => q.close) }] }));
     const r = last.ror || {};
+    // 가치 = 첫 명세서 전 잔액 + 내가 넣은 돈 + 회사가 넣어 준 돈 + 손익·배당. 첫 잔액도 보여야 숫자가 더해진다.
     return card(cls, 'pl_title',
       el('div', { class: 'stats', style: 'margin:0 0 10px;gap:22px;flex-wrap:wrap' },
-        stat('pl_value', money0(last.close), ''), stat('pl_mine_t', money0(tot('mine')), ''), stat('pl_emp_t', money0(tot('employer')), 'in'),
+        stat('pl_value', money0(last.close), ''), qs[0].open >= 0.5 && stat('pl_open_t', money0(qs[0].open), ''), stat('pl_mine_t', money0(tot('mine')), ''), stat('pl_emp_t', money0(tot('employer')), 'in'),
         stat('pl_gain_t', signedMoney(Math.round(tot('gain') + tot('div'))), tot('gain') + tot('div') >= 0 ? 'in' : 'out'),
         Object.keys(r).length > 0 && el('div', { class: 'stat' }, el('div', { class: 'mute', text: t('pl_ror') }),
           el('div', { class: 'num', text: [['ytd', 'YTD'], ['1y', '1Y'], ['since', t('pl_since')]].filter(([k]) => r[k] != null).map(([k, n]) => n + ' ' + r[k] + '%').join(' · ') || '—' }))),
@@ -2074,7 +2076,7 @@
     if (idle && idle.excess > 0) out.push({ view: 'insight', text: fill('al_idle', { x: money0(idle.excess) }) });
     const pf = L.invest && L.invest.portfolio;
     if (pf) {
-      const vals = pf.holdings.map(h => h.value || 0), tot = vals.reduce((s, v) => s + v, 0);
+      const vals = pf.holdings.map(h => h.value || 0), tot = vals.reduce((s, v) => s + v, 0) + brokerCash(pf);  // 노출도 카드와 같은 기준
       const bySym = {};
       pf.holdings.forEach(h => { bySym[h.symbol] = (bySym[h.symbol] || 0) + (h.value || 0); });
       const top = Object.entries(bySym).sort((a, b) => b[1] - a[1])[0];
@@ -2102,6 +2104,12 @@
       el('div', { class: 'keys' }, lines.map(s => el('span', {}, el('i', { style: 'background:' + s.color }), s.name))), plot, info);
   }
 
+  // 증권 계좌 현금 (CAD로 환산). 종목 비중은 모두 '종목 + 증권 현금' 합계로 센다: 노출도, 보유 종목 표, 집중 경고가 같은 % 를 보이게.
+  function brokerCash(pf) {
+    const fx = pf.fx || 1.37;
+    return (pf.cash || []).reduce((s, c) => s + Object.entries(c.cash).reduce((s2, [k, v]) => s2 + (k === 'USD' ? v * fx : v), 0), 0);
+  }
+
   // 노출도: 통화(USD/CAD), 계좌 종류(절세 계좌/일반), 종목 집중도
   function exposureCard(cls) {
     const pf = ledger.invest.portfolio, fx = pf.fx || 1.37;
@@ -2124,7 +2132,7 @@
   function holdingsCard(cls) {
     const pf = ledger.invest.portfolio, by = {};
     pf.holdings.forEach(h => { const r = by[h.symbol] || (by[h.symbol] = { s: h.symbol, name: h.name, ccy: h.currency, q: 0, v: 0, u: 0, b: 0, price: h.price, acc: [] }); r.q += h.qty; r.v += h.value || 0; r.u += h.unrealized || 0; r.b += h.book || 0; r.acc.push(h.account); });
-    const list = Object.values(by).sort((a, b) => b.v - a.v), tot = list.reduce((s, r) => s + r.v, 0) || 1;
+    const cash = brokerCash(pf), list = Object.values(by).sort((a, b) => b.v - a.v), tot = list.reduce((s, r) => s + r.v, 0) + cash || 1;  // 비중: 증권 현금까지 넣은 합계 기준
     return card(cls, 'hd_title', el('div', { class: 'tbl-wrap' }, el('table', { class: 'tbl tight' },
       el('thead', {}, el('tr', {}, el('th', { text: t('rz_asset') }), el('th', { class: 'n', text: t('hd_qty') }), el('th', { class: 'n desk-only', text: t('hd_price') }),
         el('th', { class: 'n', text: t('w_value') }), el('th', { class: 'n', text: t('w_unreal') }), el('th', { class: 'n desk-only', text: t('w_weight') }))),
@@ -2134,7 +2142,9 @@
         el('td', { class: 'n desk-only', text: r.price != null ? r.ccy + ' ' + r.price.toFixed(2) : '—' }),
         el('td', { class: 'n', text: money0(r.v) }),
         el('td', { class: 'n ' + (r.u >= 0 ? 'in' : 'out'), text: signedMoney(Math.round(r.u)) + (r.b ? ' (' + pctTxt(r.u / r.b) + ')' : '') }),
-        el('td', { class: 'n desk-only', text: pct(r.v / tot) })))))),
+        el('td', { class: 'n desk-only', text: pct(r.v / tot) }))),
+        cash >= 0.5 && el('tr', {}, el('td', {}, el('b', { text: t('hd_cash') })), el('td', { class: 'n' }), el('td', { class: 'n desk-only' }),
+          el('td', { class: 'n', text: money0(cash) }), el('td', { class: 'n' }), el('td', { class: 'n desk-only', text: pct(cash / tot) }))))),
       el('div', { class: 'mute small', text: t('hd_hint') }));
   }
 
@@ -2384,7 +2394,7 @@
     return card(cls, kt('집세 시나리오 (지난 12개월 기준)', 'Rent scenario (last 12 months)'),
       labStats(labStat(kt('월 수입 평균', 'Avg monthly income'), money0(inc)), labStat(kt('지금 월 저축', 'Monthly savings now'), signedMoney(Math.round(save)), tone(save)),
         labStat(kt('새 집세 후 월 저축', 'Savings after new rent'), signedMoney(Math.round(save2)), tone(save2)),
-        labStat(kt('저축률 지금 → 후', 'Savings rate now → after'), inc > 0 ? pctTxt(save / inc) + ' → ' + pctTxt(save2 / inc) : '—', tone(save2))),
+        labStat(kt('저축률 지금 → 후', 'Savings rate now → after'), inc > 0 ? pct(save / inc) + ' → ' + pct(save2 / inc) : '—', tone(save2))),
       el('div', { class: 'mute', style: 'margin-bottom:6px', text: kt('집세 ' + money0(oldRent) + ' → ' + money0(newRent) + ' (매달 ' + signedMoney(Math.round(delta)) + '). 지금 저축을 지키려면 집세 말고 다른 지출 전체(월 ' + money0(rest) + ')를 ' + (rest > 0 ? Math.round(delta / rest * 100) : '—') + '% 줄여야 합니다. 같은 비율로 나누면:', 'Rent ' + money0(oldRent) + ' → ' + money0(newRent) + ' (' + signedMoney(Math.round(delta)) + '/month). To keep today\'s savings, all other spending (' + money0(rest) + '/month) must drop ' + (rest > 0 ? Math.round(delta / rest * 100) : '—') + '%. Split evenly:') }),
       el('div', { class: 'tbl-wrap' }, el('table', { class: 'tbl tight' },
         el('thead', {}, el('tr', {}, el('th', { text: kt('카테고리', 'Category') }), el('th', { class: 'n', text: kt('월평균', 'Monthly avg') }), el('th', { class: 'n', text: kt('줄일 몫', 'Cut') }), el('th', { class: 'n', text: kt('남는 예산', 'Budget left') }))),

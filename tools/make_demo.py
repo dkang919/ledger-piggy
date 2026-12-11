@@ -112,7 +112,7 @@ def bank_files(w, folder):
         m1 = min(month_end(m0), dt.date.fromisoformat(w.cutoff))
         frac = m1.day / month_end(m0).day  # this month so far: fewer lines
         season = 1 + 0.15 * math.sin((m0.month - 3) / 12 * 2 * math.pi)
-        rd = lambda: day(m0, rnd.randint(1, m1.day))
+        rd = lambda: (m0 + dt.timedelta(days=rnd.randint(0, m1.day - 1))).isoformat()  # purchases happen on any day, weekends too (bills and pay stay on weekdays)
         k = lambda lo, hi: round(rnd.randint(lo, hi) * frac)
 
         card = [(rd(), rnd.choice(GROCERY), -rnd.uniform(25, 110) * season) for _ in range(k(6, 9))]

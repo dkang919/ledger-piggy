@@ -60,6 +60,7 @@ check('money to a brokerage is a transfer', app.kind_of('Investment QTRADE', -10
 check('branch number dropped from merchant', app.merchant_of('GREENLEAF GROCER #102') == 'Greenleaf Grocer')
 check('province and city dropped', app.merchant_of('BLUE DOOR CAFE TORONTO ON') == 'Blue Door Cafe')
 check('pre-authorized prefix dropped', app.merchant_of('PRE-AUTHORIZED PAYMENT CITY HYDRO') == 'City Hydro')
+check('short names stay in capitals', app.merchant_of('ATM WITHDRAWAL') == 'ATM Withdrawal' and app.merchant_of('LCBO #217') == 'LCBO')
 area = lambda desc, amount=-10.0, kind='purchase': app.guess_area({'kind': kind, 'amount': amount, 'description': desc, 'merchant': app.merchant_of(desc),
                                                                    'date': '2025-03-02'}, app.my_rules({}), set(), {})
 check('grocer → food', area('GREENLEAF GROCER #102') == 'food')

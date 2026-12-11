@@ -114,7 +114,7 @@
   .stats.wrap > .stat { flex: 1 1 130px; }  /* 칸이 많으면 좁은 화면에서 줄을 바꾼다 (세로 글자 방지) */
   @media (max-width: 520px) { .stats { flex-wrap: wrap; row-gap: 12px; } .stats > .stat { flex: 1 1 96px; } }
   .num { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; }
-  .stat .num { font-size: 16px; overflow: hidden; text-overflow: ellipsis; }
+  .stat .num { font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: normal; }  /* 칸이 좁으면 잘리지 않고 줄을 바꾼다 */
   .bar { height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; margin: 6px 0; }
   .bar > span { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
   .bar.in > span { background: var(--in); }
@@ -313,7 +313,7 @@
       filters: '필터 (기간, 검색, 카테고리, 금액)', f_from: '시작', f_to: '끝', f_q: '상호 검색', f_area: '카테고리', f_type: '종류', f_pay: '결제수단', f_min: '최소 금액', f_max: '최대 금액', f_sort: '정렬',
       all: '전체', p_month: '이번 달', p_last: '지난달', p_3m: '3개월', p_year: '올해', p_all: '전체',
       s_new: '최신순', s_old: '오래된순', s_big: '큰 금액순', s_small: '작은 금액순',
-      sum_line: '{n}건 · 지출 {e} · 수입 {i}', more: '더 보기', tx_hint: '누르면 상호, 날짜, 카테고리를 고칠 수 있습니다. 자세한 수정은 구글 시트에서 합니다.',
+      sum_line: '{n}건 · 지출 {e} · 수입 {i}', more: '더 보기', tx_hint: '줄을 누르면 상호, 금액, 날짜, 카테고리를 고칠 수 있습니다.',
       c_date: '날짜', c_merchant: '상호', c_area: '카테고리', c_pay: '결제수단', c_amount: '금액',
       // 명세서
       bank_title: '은행 명세서', bank_upload: '거래 내역 CSV 또는 명세서 PDF 올리기 (여러 개 가능)',
@@ -415,7 +415,7 @@
       // 수정 화면
       edit_tx: '내역 수정', expense: '지출', income: '수입', date: '날짜', merchant: '상호', source_name: '수입처', payment: '결제수단',
       total: '합계', area: '카테고리', choose: '선택', apply_all: '첫 품목의 카테고리를 모두에 적용', view_original: '원본 보기',
-      edit_sheet_hint: '품목 금액, 세금, 메모는 구글 시트에서 고칩니다.', refund_short: '환불',
+      edit_items_hint: '품목별 금액과 세금은 여기서 바꿀 수 없습니다.', refund_short: '환불',
       save: '저장', remove: '삭제', cancel: '취소', saved: '저장했습니다.', removed: '삭제했습니다.', confirm_delete: '이 내역을 삭제할까요?',
       need_merchant: '상호를 입력하세요.', need_area: '모든 품목의 카테고리를 고르세요.', need_date: '날짜를 입력하세요.', need_total: '합계를 입력하세요.',
       // 서버 오류
@@ -478,7 +478,7 @@
       filters: 'Filters (dates, search, category, amount)', f_from: 'From', f_to: 'To', f_q: 'Search merchant', f_area: 'Category', f_type: 'Type', f_pay: 'Payment', f_min: 'Min amount', f_max: 'Max amount', f_sort: 'Sort',
       all: 'All', p_month: 'This month', p_last: 'Last month', p_3m: '3 months', p_year: 'This year', p_all: 'All',
       s_new: 'Newest', s_old: 'Oldest', s_big: 'Largest', s_small: 'Smallest',
-      sum_line: '{n} entries · spent {e} · earned {i}', more: 'Show more', tx_hint: 'Tap to fix the merchant, date or category. Detailed edits are done in the Google Sheet.',
+      sum_line: '{n} entries · spent {e} · earned {i}', more: 'Show more', tx_hint: 'Tap a row to fix the merchant, amount, date or category.',
       c_date: 'Date', c_merchant: 'Merchant', c_area: 'Category', c_pay: 'Payment', c_amount: 'Amount',
       bank_title: 'Bank statements', bank_upload: 'Upload transactions CSV or statement PDFs (several at once)',
       bank_hint: 'Drop PDFs or CSVs into the statements folder or upload here: they are read by code and checked against the statement totals. The same file is never read twice and overlapping periods are added once. Card payments and moves between your own or investment accounts are left out.',
@@ -578,7 +578,7 @@
       import: 'Import', ignore: 'Ignore',
       edit_tx: 'Edit entry', expense: 'Expense', income: 'Income', date: 'Date', merchant: 'Merchant', source_name: 'Source', payment: 'Payment',
       total: 'Total', area: 'Category', choose: 'Choose', apply_all: 'Apply first item\'s category to all', view_original: 'View original',
-      edit_sheet_hint: 'Item amounts, tax and notes are edited in the Google Sheet.', refund_short: 'Refund',
+      edit_items_hint: 'Item amounts and tax cannot be changed here.', refund_short: 'Refund',
       save: 'Save', remove: 'Delete', cancel: 'Cancel', saved: 'Saved.', removed: 'Deleted.', confirm_delete: 'Delete this entry?',
       need_merchant: 'Enter a merchant.', need_area: 'Choose a category for every item.', need_date: 'Enter a date.', need_total: 'Enter a total.',
       err_statement_file: 'Only CSV or PDF files up to 9 MB.', err_csv_format: 'This CSV is not in a supported format (docs/IMPORT_FORMATS.md).', err_not_statement: 'This does not look like a statement.', err_unknown_format: 'No importer recognizes this file. Convert it to a standard CSV or add an importer in ledger/importers.', err_no_pdftotext: 'Reading PDFs needs pdftotext (poppler).', err_demo: 'This is a demo: changes are not saved.', err_date_format: 'Dates must be YYYY-MM-DD.',
@@ -607,7 +607,8 @@
   const money = (n, currency) => new Intl.NumberFormat('en-CA', { style: 'currency', currency: currency || 'CAD' }).format(n);
   const money0 = n => new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD', maximumFractionDigits: 0 }).format(n);
   const pct = x => (x == null || !isFinite(x) ? '—' : Math.round(x * 100) + '%');
-  const signedMoney = v => (v > 0 ? '+' : '') + money(v);
+  // 부호를 붙인 금액. 반올림해 센트가 .00인 값은 달러까지만 쓴다 (+$2,834.00 → +$2,834).
+  const signedMoney = v => { if (Math.abs(v) < 0.005) v = 0; return (v > 0 ? '+' : '') + (Math.abs(v - Math.round(v)) < 0.005 ? money0(v) : money(v)); };
   const lines = text => String(text || '').split(/[\n,]/).map(s => s.trim()).filter(Boolean);
   const sum = (list, f) => list.reduce((s, x) => s + f(x), 0);
   const median = list => { if (!list.length) return 0; const a = list.slice().sort((x, y) => x - y); const m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; };
@@ -624,6 +625,9 @@
   }
   const monthStart = month => EP(month + '-01');
   const monthEnd = month => EP(monthShift(month, 1) + '-01') - 1;
+  // n(1970-01-01부터 센 날) + k달. 날짜는 그대로 두고, 그 달에 없는 날(31일 등)은 그 달 마지막 날로.
+  const addMonths = (n, k) => { const d = new Date(n * 864e5), y = d.getUTCFullYear(), m = d.getUTCMonth() + k;
+    return Date.UTC(y, m, Math.min(d.getUTCDate(), new Date(Date.UTC(y, m + 1, 0)).getUTCDate())) / 864e5; };
   const thisMonth = () => today().slice(0, 7);
 
   // 화면에 넣는 글자는 모두 textContent로 들어간다 (명세서에서 온 글자가 코드로 실행되지 않게).
@@ -1076,7 +1080,7 @@
     }
     (bottom < 0 ? [bottom, 0, top] : [0, top / 2, top]).forEach(v => {
       svg.append(svgEl('line', { x1: pad.l, x2: W - pad.r, y1: y(v), y2: y(v), stroke: v === 0 && bottom < 0 ? '#3a3f44' : 'var(--line)', 'stroke-width': 1 }));
-      text(shortMoney(v), { x: pad.l - 6, y: y(v) + 4, 'text-anchor': 'end' });
+      text(cfg.unit ? String(cfg.unit(v)).replace(/\.0+$/, '') : shortMoney(v), { x: pad.l - 6, y: y(v) + 4, 'text-anchor': 'end' });
     });
     // 날짜 눈금: 석 달 안쪽이면 월/일, 길면 연.월
     const long = n > 120;
@@ -1139,7 +1143,7 @@
       tip.replaceChildren(el('div', { class: 'mute', style: 'font-size:12px;margin-bottom:4px', text: DS(day) + (cfg.asOf != null && day > cfg.asOf ? ' · ' + t('asof_short') + ' ✕' : '') }),
         ...vals.map((v, j) => v[k] != null && el('div', { class: 'r' }, el('span', { class: 'sw', style: 'background:' + cfg.lines[j].color }),
           el('span', { text: cfg.lines[j].name }), el('span', { text: fmt(v[k]) }))).filter(Boolean),
-        volVals && el('div', { class: 'r' }, el('span', { class: 'sw', style: 'background:' + cfg.volume.color }), el('span', { text: cfg.volume.name }), el('span', { text: money(volVals[k]) })));
+        ...(volVals ? [el('div', { class: 'r' }, el('span', { class: 'sw', style: 'background:' + cfg.volume.color }), el('span', { text: cfg.volume.name }), el('span', { text: money(volVals[k]) }))] : []));
       tip.style.display = 'block';
       const left = x(k) / W * plot.clientWidth;
       tip.style.left = (left > plot.clientWidth / 2 ? Math.max(0, left - tip.offsetWidth - 12) : left + 12) + 'px';
@@ -1540,7 +1544,8 @@
       if (!groups.has(x.key)) groups.set(x.key, []);
       groups.get(x.key).push(x);
     });
-    const kinds = [['rc_week', 7, 5, 9, 4], ['rc_2week', 14, 12, 16, 3], ['rc_month', 30.44, 25, 36, 3], ['rc_quarter', 91, 82, 100, 2], ['rc_year', 365, 340, 390, 2]];
+    // [이름, 간격(일), 간격 최소, 최대, 최소 횟수, 달 수]. 달 수가 있으면 다음 결제일을 같은 날짜로 센다.
+    const kinds = [['rc_week', 7, 5, 9, 4, 0], ['rc_2week', 14, 12, 16, 3, 0], ['rc_month', 30.44, 25, 36, 3, 1], ['rc_quarter', 91, 82, 100, 2, 3], ['rc_year', 365, 340, 390, 2, 12]];
     const detect = (list, allowed) => {
       // 같은 날 여러 번은 한 번으로 본다
       const byDay = new Map();
@@ -1559,7 +1564,8 @@
       const last = days[days.length - 1];
       if (A - last > kind[1] * 1.5 + 3) return null;
       const latest = list[list.length - 1];
-      return { name: latest.m, key: latest.key, area: latest.main, amount: amt, kind: kind[0], period: kind[1], last, next: Math.round(last + kind[1]),
+      return { name: latest.m, key: latest.key, area: latest.main, amount: amt, kind: kind[0], period: kind[1], months: kind[5], last,
+        next: kind[5] ? addMonths(last, kind[5]) : Math.round(last + kind[1]),
         monthly: amt * 30.44 / kind[1] };
     };
     const out = [];
@@ -1836,7 +1842,7 @@
       el('td', { class: 'n desk-only mute', text: a.asof ? md(EP(a.asof)) : '—' })));
     const gains = accts.filter(a => a.gainSince != null);
     return card(cls, 'inv_title',
-      el('div', { class: 'stats', style: 'margin:0 0 10px;gap:22px' },
+      el('div', { class: 'stats wrap', style: 'margin:0 0 10px' },
         stat('inv_value', money0(value), ''),
         stat('inv_unreal', signedMoney(Math.round(unreal)) + gainPct(unreal, book), unreal >= 0 ? 'in' : 'out'),
         stat('inv_in12', money0(sumOf('in12')), ''),
@@ -2053,8 +2059,8 @@
         L.invest && stat('ov_gain30', signedMoney(Math.round(g30)), g30 >= 0 ? 'in' : 'out'),
         L.plans && stat('pl_kind', money0(planAt(DS(L.todayE))), ''),
         twr1 != null && stat('ov_twr1', pctTxt(twr1) + (spy1 != null ? ' / SPY ' + pctTxt(spy1) : ''), twr1 >= 0 ? 'in' : 'out')),
-      alerts.length ? el('div', {}, alerts.slice(0, 5).map(a => el('button', { class: 'line', style: 'width:100%;text-align:left;background:none;border:0;color:inherit;cursor:pointer', onclick: () => { dashView = a.view; renderDash(); } },
-        el('span', { style: 'color:var(--warn-ink);margin-right:8px', text: '●' }), el('span', { class: 'grow', text: a.text }))))
+      alerts.length ? el('div', {}, alerts.slice(0, 5).map(a => el('button', { class: 'line', style: 'width:100%;text-align:left;background:none;border:0;color:inherit;cursor:pointer;align-items:baseline', onclick: () => { dashView = a.view; renderDash(); } },
+        el('span', { style: 'color:var(--warn-ink);margin-right:8px', text: '●' }), el('span', { class: 'grow', style: 'white-space:normal', text: a.text }))))
         : el('div', { class: 'mute', text: t('ov_no_alerts') }));
   }
 
@@ -2187,11 +2193,23 @@
       plot, el('div', { class: 'mute small', text: t('at_hint') }));
   }
 
+  // 고정 지출 r이 (a, b] 사이에 나갈 날들. 달·분기·해 단위는 같은 날짜로 센다
+  //   (30.44일씩 더하면 1일에 나간 집세가 그 달 31일에 또 잡혀 한 달에 두 번 들어간다).
+  function recDays(r, a, b) {
+    const out = [];
+    for (let i = 1; i < 2000; i++) {
+      const d = r.months ? addMonths(r.last, i * r.months) : Math.round(r.last + i * r.period);
+      if (d > b) break;
+      if (d > a) out.push(d);
+    }
+    return out;
+  }
+
   // 이번 달 끝 예측: 쓴 돈 + 남은 고정비 + 남은 날 × 평소 하루 변동 지출(지난 3개월). 범위 = 3개월 중 가장 적게/많이 쓴 속도.
   function monthForecast() {
     const L = ledger, A = L.asOf, m = ym(A), endD = monthEnd(m);
     const rec = findRecurring();
-    const recIn = (a, b) => rec.reduce((s, r) => { let n = 0; for (let d = r.next; d <= b; d += r.period) if (d > a) n++; return s + n * r.amount; }, 0);
+    const recIn = (a, b) => rec.reduce((s, r) => s + recDays(r, a, b).length * r.amount, 0);
     const past = [1, 2, 3].map(k => monthShift(m, -k)).filter(x => monthStart(x) >= L.first);
     if (!past.length) return null;
     const rates = past.map(x => { const tot = rangeSum(L.e, monthStart(x), monthEnd(x)), fixed = rec.reduce((s, r) => s + (r.period <= 31 ? r.amount * 30.44 / r.period : 0), 0); return Math.max(0, tot - fixed) / (monthEnd(x) - monthStart(x) + 1); });
@@ -2224,7 +2242,7 @@
     const days = 90, bal = [], ev = new Map();
     const add = (d, v, k) => { const e = ev.get(d) || []; e.push([k, v]); ev.set(d, e); };
     for (let d = lastPay + period; d <= start + days; d += period) if (d > start) add(Math.round(d), payAmt, 'cf_pay');
-    rec.forEach(r => { for (let d = r.next; d <= start + days; d += r.period) if (d > start) add(Math.round(d), -r.amount, r.name); });
+    rec.forEach(r => recDays(r, start, start + days).forEach(d => add(d, -r.amount, r.name)));
     if (rent && rentFrom) for (let mo = ym(Math.max(rentFrom, start + 1)); monthStart(mo) <= start + days; mo = monthShift(mo, 1)) if (monthStart(mo) >= rentFrom) add(monthStart(mo), -rent, 'cf_rent');
     let b = bal0;
     for (let d = start + 1; d <= start + days; d++) { b -= f.rate; (ev.get(d) || []).forEach(([, v]) => { b += v; }); bal.push(b); }
@@ -2311,7 +2329,7 @@
     return card(cls, 'rm_title', accts.map(a => {
       const c = (I.contrib[a] || {})[y] || 0, room = Number(boot.settings['room_' + a]);
       return el('div', { class: 'line', style: 'flex-wrap:wrap;align-items:center' }, el('b', { style: 'flex:0 0 60px', text: a }),
-        el('span', { class: 'grow', text: fill('rm_in', { y: y, x: money0(c) }) }),
+        el('span', { class: 'grow', style: 'flex:1 1 150px', text: fill('rm_in', { y: y, x: money0(c) }) }),
         el('span', { class: 'mute small' }, t('rm_room'), settingInput('room_' + a, '$', 90)),
         room > 0 && el('span', { class: 'num ' + (room - c < 0 ? 'out' : 'in'), style: 'margin-left:8px', text: fill('rm_left', { x: money0(room - c) }) }));
     }), el('div', { class: 'mute small', text: t('rm_hint') }));
@@ -2322,7 +2340,7 @@
     const I = ledger.insights;
     if (!I) return card(cls, 'wt_title', el('div', { class: 'mute', text: t('no_data') }));
     return card(cls, 'wt_title', Object.entries(I.dividends).map(([a, d]) => el('div', { class: 'line' }, el('b', { style: 'flex:0 0 60px', text: a }),
-      el('span', { class: 'grow mute', style: 'font-size:13px', text: t(whtKey(a)) }),
+      el('span', { class: 'grow mute', style: 'font-size:13px;white-space:normal', text: t(whtKey(a)) }),
       el('span', { class: 'num', text: 'US$' + Math.round(d.usd) }))), el('div', { class: 'mute small', text: t('wt_hint') }));
   }
 
@@ -2529,7 +2547,7 @@
       el('div', { class: 'mute small' }, kt('다른 곳 폴더', 'Backup folder'), settingInput('backup_dir', 'E:\\ledger-backup', 200)),
       el('label', { class: 'line', style: 'cursor:pointer;align-items:center' },
         el('input', { type: 'checkbox', checked: o.remind, disabled: !o.slack, style: 'margin-right:8px', onchange: e => saveSetting('remind_monthly', e.target.checked ? '1' : '') }),
-        el('span', { class: 'grow', text: kt('월초(1~3일)에 "명세서 받을 때" Slack 알림', 'Slack reminder to download statements (1st–3rd of the month)') + (o.slack ? '' : kt(' (Slack 주소가 없어 끔)', ' (off: no Slack webhook)')) }),
+        el('span', { class: 'grow', style: 'white-space:normal', text: kt('월초(1~3일)에 "명세서 받을 때" Slack 알림', 'Slack reminder to download statements (1st–3rd of the month)') + (o.slack ? '' : kt(' (Slack 주소가 없어 끔)', ' (off: no Slack webhook)')) }),
         el('span', { class: 'mute', style: 'font-size:12px', text: o.remindLast ? kt('마지막 ', 'last ') + o.remindLast : '' })));
     if (labOps) draw(labOps);
     callQuiet('opsStatus').then(o => { if (!o) return box.replaceChildren(el('div', { class: 'mute', text: '—' })); labOps = o; draw(o); });
@@ -2930,7 +2948,7 @@
       out.replaceChildren(
         el('div', { class: 'mute', style: 'margin:4px 4px 10px', text: fill('sum_line', { n: list.length, e: money(spent), i: money(earned) }) }),
         el('div', { class: 'card', style: 'padding:6px 10px' }, txTable(list.slice(0, f.limit))),
-        list.length > f.limit && el('button', { class: 'btn', text: t('more') + ' (' + (list.length - f.limit) + ')', onclick: () => { f.limit += 300; drawRows(); } }),
+        list.length > f.limit ? el('button', { class: 'btn', text: t('more') + ' (' + (list.length - f.limit) + ')', onclick: () => { f.limit += 300; drawRows(); } }) : '',
         el('div', { class: 'mute', style: 'margin:10px 4px', text: t('tx_hint') }));
     }
     const fromIn = inputBox('from', 'f_from', 'date');
@@ -3021,14 +3039,14 @@
       (b.coverage || []).length > 0 && el('div', { class: 'card' }, el('h2', { text: t('cv_title') }),
         b.coverage.map(c => el('div', { class: 'line', style: 'flex-wrap:wrap;align-items:baseline' },
           el('span', { class: 'title', style: 'flex:0 0 auto;margin-right:10px', text: c.account || t('acct_' + c.type) }),
-          el('span', { class: 'grow num', style: 'font-weight:500', text: c.first + ' ~ ' + c.last }),
+          el('span', { class: 'grow num', style: 'font-weight:500;flex:1 1 180px', text: c.first + ' ~ ' + c.last }),
           el('span', { class: 'mute', text: fill('cv_count', { n: c.count }) }),
           el('div', { style: 'flex-basis:100%;font-size:13px;' + (c.gaps.length || c.unchecked ? 'color:var(--warn-ink)' : ''), class: c.gaps.length || c.unchecked ? '' : 'mute',
             text: [c.gaps.length ? t('cv_gaps') + ' ' + c.gaps.map(g => g.from + ' ~ ' + g.to).join(', ') : t('cv_nogap'),
               c.unchecked ? fill('cv_unchecked', { n: c.unchecked }) : t('cv_checked')].join(' · ') })))),
       b.statements.length > 0 && el('div', { class: 'card' }, el('h2', { text: t('bank_statements') }),
         b.statements.map(s => el('div', { class: 'line', style: 'flex-wrap:wrap' },
-          el('span', { class: 'grow', text: s.title || t('bank_title') }),
+          el('span', { class: 'grow', style: 'flex:1 1 220px;white-space:normal', text: s.title || t('bank_title') }),
           el('span', { class: 'mute', text: s.status === 'imported'
             ? fill('bank_counts', { m: s.counts.matched + s.counts.imported, n: s.counts.new }) + (s.summary && !s.summary.checked ? ' · ' + t('bank_unchecked') : '')
             : t(s.error || 'st_' + s.status) }),
@@ -3321,7 +3339,7 @@
       el('div', { id: 'item-list' }),
       el('button', { class: 'btn small', id: 'apply-all', text: t('apply_all'),
         onclick: () => { draft.items.forEach(item => { item.area = draft.items[0].area; }); renderItems(); } }),
-      el('div', { class: 'mute', style: 'margin:4px 4px 14px', text: t('edit_sheet_hint') }),
+      (draft.items.length > 1 || num(draft.tax)) && el('div', { class: 'mute', style: 'margin:4px 4px 14px', text: t('edit_items_hint') }),
       el('button', { class: 'btn primary', text: t('save'), onclick: saveDraft }),
       el('button', { class: 'btn danger', text: t('remove'), onclick: removeDraft }),
       el('button', { class: 'btn', text: t('cancel'), onclick: () => show(returnTab) })

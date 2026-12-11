@@ -144,7 +144,11 @@ def main():
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     html = page(data)
     open(a.out, 'w', encoding='utf-8').write(html)
-    print('static page: %s (%d KB)' % (os.path.relpath(a.out, ROOT), len(html.encode('utf-8')) // 1024))
+    try:
+        out = os.path.relpath(a.out, ROOT)
+    except ValueError:  # another drive on Windows: keep the full path
+        out = a.out
+    print('static page: %s (%d KB)' % (out, len(html.encode('utf-8')) // 1024))
 
 
 if __name__ == '__main__':

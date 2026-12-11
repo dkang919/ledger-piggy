@@ -367,7 +367,12 @@ def build(lang, months, seed):
     n = app.scan()
     bad = app.rows("SELECT file, error FROM statements WHERE status = 'error' OR NOT checked")
     app.db.close()
-    print('demo: %d files read into %s' % (n, os.path.relpath(os.path.join(DEMO, 'data', 'ledger.duckdb'), ROOT)))
+    db = os.path.join(DEMO, 'data', 'ledger.duckdb')
+    try:
+        db = os.path.relpath(db, ROOT)
+    except ValueError:  # another drive on Windows: keep the full path
+        pass
+    print('demo: %d files read into %s' % (n, db))
     if bad:
         sys.exit('demo statements that did not check out: %s' % bad)
 

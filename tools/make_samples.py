@@ -137,4 +137,8 @@ if __name__ == '__main__':
     plan()
     maple_csv()
     maple_pdf()
-    print('samples written to', os.path.relpath(SAMPLES))
+    try:
+        where = os.path.relpath(SAMPLES)
+    except ValueError:  # another drive on Windows: keep the full path
+        where = SAMPLES
+    print('samples written to', where)
